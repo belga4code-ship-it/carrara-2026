@@ -2,6 +2,7 @@
 
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import { getRecordType, getResponseSource, isCustomerRecord } from "@/lib/response-source";
 
 interface ResponseItem {
   id: string;
@@ -58,6 +59,7 @@ export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState<"analytics" | "complaints" | "all">("analytics");
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [branchFilter, setBranchFilter] = useState<string>("all");
+  const [sourceFilter, setSourceFilter] = useState<string>("all");
   const [roleFilter, setRoleFilter] = useState<string>("all");
   const [projectFilter, setProjectFilter] = useState<string>("all");
   const [periodFilter, setPeriodFilter] = useState<"all" | "7" | "30">("all");
@@ -192,6 +194,7 @@ export default function AdminDashboard() {
       "الرقم التعريفي",
       "تاريخ التسجيل",
       "نوع المشاركة",
+      "مصدر البيانات",
       "الاسم الكامل",
       "رقم الهاتف",
       "البريد الإلكتروني",
@@ -224,7 +227,8 @@ export default function AdminDashboard() {
     const rows = itemsToExport.map((item) => [
       cleanCell(item.id),
       cleanCell(new Date(item.created_at).toLocaleString("ar-LY")),
-      cleanCell(item.has_problem ? "شكوى" : "استبيان"),
+      cleanCell(getRecordType(item)),
+      cleanCell(getResponseSource(item)),
       cleanCell(item.full_name),
       cleanCell(item.phone),
       cleanCell(item.email || "-"),
@@ -276,23 +280,25 @@ export default function AdminDashboard() {
       cleanPhone = "218" + cleanPhone;
     }
     const message = encodeURIComponent(
-      `أهلاً بك أ. ${name}، نحن فريق خدمة العملاء بشركة قرارة للرخام والجرانيت. بخصوص مشاركتك معنا في استبيان تقييم الفرع (فاتورة: ${invoice || "غير محدد"})...`
+      `أهلاً بك أ. ${name}، نحن فريق خدمة العملاء بشركة قرارة للرخام والجرانيت. يسعدنا التواصل معكم ومتابعة احتياجاتكم${invoice ? ` بخصوص الفاتورة: ${invoice}` : ""}.`
     );
     return `https://wa.me/${cleanPhone}?text=${message}`;
   };
 
   // --- حسابات الإحصائيات والنسب المئوية ---
   const branches = Array.from(new Set(responses.map((r) => r.branch).filter(Boolean))) as string[];
+  const sources = Array.from(new Set(responses.map(getResponseSource)));
   const roles = Array.from(new Set(responses.map((r) => r.visitor_role).filter(Boolean))) as string[];
   const projects = Array.from(new Set(responses.map((r) => r.project_type).filter(Boolean))) as string[];
   const filteredResponses = responses
     .filter((item) => {
       const matchesTab = activeTab !== "complaints" || item.has_problem;
       const query = searchTerm.trim().toLocaleLowerCase("ar");
-      const matchesSearch = !query || [item.full_name, item.phone, item.invoice_no, item.branch]
+      const matchesSearch = !query || [item.full_name, item.phone, item.invoice_no, item.branch, getResponseSource(item)]
         .some((value) => value?.toLocaleLowerCase("ar").includes(query));
       const matchesDate = periodFilter === "all" || filterReferenceTime - new Date(item.created_at).getTime() <= Number(periodFilter) * 24 * 60 * 60 * 1000;
       return matchesTab && matchesSearch && matchesDate &&
+        (sourceFilter === "all" || getResponseSource(item) === sourceFilter) &&
         (branchFilter === "all" || item.branch === branchFilter) &&
         (roleFilter === "all" || item.visitor_role === roleFilter) &&
         (projectFilter === "all" || item.project_type === projectFilter);
@@ -301,8 +307,10 @@ export default function AdminDashboard() {
 
   const totalCount = filteredResponses.length;
   const totalComplaints = filteredResponses.filter((r) => r.has_problem).length;
-  const totalSurveys = totalCount - totalComplaints;
-  const surveyShare = totalCount > 0 ? Math.round((totalSurveys / totalCount) * 100) : 0;
+  const totalCustomers = filteredResponses.filter(isCustomerRecord).length;
+  const totalSurveys = totalCount - totalComplaints - totalCustomers;
+  const totalParticipations = totalSurveys + totalComplaints;
+  const surveyShare = totalParticipations > 0 ? Math.round((totalSurveys / totalParticipations) * 100) : 0;
 
   const getDistribution = (key: keyof ResponseItem) => {
     const counts: { [key: string]: number } = {};
@@ -310,6 +318,7 @@ export default function AdminDashboard() {
 
     filteredResponses.forEach((r) => {
       const val = r[key];
+      if (isCustomerRecord(r) && key !== "visitor_role" && key !== "branch") return;
       if (val && typeof val === "string") {
         counts[val] = (counts[val] || 0) + 1;
         totalValid++;
@@ -370,10 +379,19 @@ export default function AdminDashboard() {
   const projectStats = getDistribution("project_type");
   const dealingStats = getDistribution("previous_dealing");
   const branchStats = getDistribution("branch");
+  const sourceCounts = new Map<string, number>();
+  filteredResponses.forEach((item) => {
+    const source = getResponseSource(item);
+    sourceCounts.set(source, (sourceCounts.get(source) ?? 0) + 1);
+  });
+  const sourceStats = Array.from(sourceCounts, ([name, count]) => ({
+    name, count, percentage: totalCount ? Math.round(count / totalCount * 100) : 0,
+  })).sort((a, b) => b.count - a.count);
   const interestStats = getInterestsDistribution();
   const informationRatingStats = getNotesDistribution("وضوح معلومات المنتجات والخامات:");
   const branchExperienceStats = getNotesDistribution(["تقييم تجربة الفرع:", "تقييم تجربة جناح المعرض:"]);
   const analyticsCards = [
+    { title: "مصادر البيانات", icon: "⌖", stats: sourceStats },
     { title: "جودة المنتجات والتشطيب", icon: "✦", stats: qualityStats },
     { title: "توفر الخيارات المناسبة", icon: "✓", stats: varietyStats },
     { title: "تجربة فريق المبيعات", icon: "◉", stats: salesStats },
@@ -457,9 +475,9 @@ export default function AdminDashboard() {
         {/* كروت المؤشرات الرئيسية (KPIs) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           <div className="dashboard-kpi border-amber-500/30">
-            <span>إجمالي المشاركات</span>
+            <span>إجمالي السجلات</span>
             <strong>{totalCount}</strong>
-            <small>استبيانات وشكاوى مسجلة</small>
+            <small>منها {totalCustomers} من قاعدة العملاء؛ منفصلة عن الاستبيانات والشكاوى</small>
           </div>
           <div className="dashboard-kpi border-emerald-500/30">
             <span>الاستبيانات المكتملة</span>
@@ -474,7 +492,7 @@ export default function AdminDashboard() {
           <div className="dashboard-kpi border-sky-500/30">
             <span>نسبة الاستبيانات</span>
             <strong className="text-sky-400">{surveyShare}%</strong>
-            <small>من إجمالي المشاركات</small>
+            <small>من الاستبيانات والشكاوى فقط؛ دون قاعدة العملاء</small>
           </div>
         </div>
 
@@ -508,6 +526,9 @@ export default function AdminDashboard() {
 
         <div className="dashboard-filters rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
           <input type="text" placeholder="ابحث بالاسم أو الهاتف أو الفاتورة أو الفرع..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="dashboard-filter-input" />
+          <select aria-label="تصفية حسب مصدر البيانات" value={sourceFilter} onChange={(e) => setSourceFilter(e.target.value)} className="dashboard-filter-input">
+            <option value="all">جميع مصادر البيانات</option>{sources.map((source) => <option key={source} value={source}>{source}</option>)}
+          </select>
           <select aria-label="تصفية حسب الفرع" value={branchFilter} onChange={(e) => setBranchFilter(e.target.value)} className="dashboard-filter-input">
             <option value="all">جميع الفروع</option>{branches.map((branch) => <option key={branch} value={branch}>{branch}</option>)}
           </select>
@@ -525,7 +546,7 @@ export default function AdminDashboard() {
           </select>
           <div className="dashboard-filter-summary">
             <span>النتائج المعروضة</span><strong>{filteredResponses.length} <small>من {responses.length}</small></strong>
-            <button type="button" onClick={() => { setSearchTerm(""); setBranchFilter("all"); setRoleFilter("all"); setProjectFilter("all"); setPeriodFilter("all"); setSortOrder("newest"); }}>مسح الفلاتر</button>
+            <button type="button" onClick={() => { setSearchTerm(""); setBranchFilter("all"); setSourceFilter("all"); setRoleFilter("all"); setProjectFilter("all"); setPeriodFilter("all"); setSortOrder("newest"); }}>مسح الفلاتر</button>
           </div>
         </div>
 
@@ -592,7 +613,7 @@ export default function AdminDashboard() {
                             </span>
                           ) : (
                             <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-800/50">
-                              ✅ استبيان
+                              {getRecordType(item)}
                             </span>
                           )}
                         </td>
@@ -606,6 +627,7 @@ export default function AdminDashboard() {
                             {item.invoice_no || "غير محدد"}
                           </div>
                           <div className="text-xs text-slate-500 mt-1">{item.branch || "-"}</div>
+                          <div className="text-xs text-amber-400 mt-1">المصدر: {getResponseSource(item)}</div>
                         </td>
                         <td className="p-4 max-w-xs">
                           {item.problem_details ? (
@@ -673,7 +695,7 @@ export default function AdminDashboard() {
                     </span>
                   ) : (
                     <span className="bg-emerald-950 text-emerald-400 text-xs font-bold px-2.5 py-0.5 rounded-full border border-emerald-800">
-                      استبيان
+                      {getRecordType(selectedItem)}
                     </span>
                   )}
                 </div>
@@ -697,6 +719,7 @@ export default function AdminDashboard() {
                   <div><span className="text-slate-500">نوع المشروع: </span><span className="text-slate-300">{selectedItem.project_type || "غير محدد"}</span></div>
                   <div><span className="text-slate-500">الفاتورة: </span><span className="font-mono text-slate-300">{selectedItem.invoice_no || "-"}</span></div>
                   <div><span className="text-slate-500">الفرع: </span><span className="text-slate-300">{selectedItem.branch || "-"}</span></div>
+                  <div><span className="text-slate-500">مصدر البيانات: </span><span className="text-slate-300">{getResponseSource(selectedItem)}</span></div>
                 </div>
               </div>
 
@@ -788,11 +811,12 @@ export default function AdminDashboard() {
           <span>تاريخ التقرير</span>
           <strong>{new Intl.DateTimeFormat("ar-LY", { dateStyle: "long" }).format(new Date())}</strong>
           <span>النطاق: {branchFilter === "all" ? "جميع الفروع" : branchFilter}</span>
+          <span>المصدر: {sourceFilter === "all" ? "جميع مصادر البيانات" : sourceFilter}</span>
         </div>
       </header>
 
       <div className="report-kpis">
-        <div><span>إجمالي المشاركات</span><strong>{totalCount}</strong></div>
+        <div><span>إجمالي السجلات (قاعدة العملاء: {totalCustomers})</span><strong>{totalCount}</strong></div>
         <div><span>الاستبيانات</span><strong>{totalSurveys}</strong></div>
         <div><span>الشكاوى</span><strong>{totalComplaints}</strong></div>
         <div><span>نسبة الاستبيانات</span><strong>{surveyShare}%</strong></div>
