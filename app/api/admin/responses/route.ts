@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { ADMIN_SESSION_COOKIE, verifyAdminSession } from "@/lib/admin-auth";
 import { VIP_CUSTOMER_SOURCE } from "@/lib/response-source";
+import { isFollowUp, saveFollowUp } from "@/lib/follow-up";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseKey =
@@ -79,5 +80,36 @@ export async function GET(request: NextRequest) {
       { success: false, error: "Server Error" },
       { status: 500 }
     );
+  }
+}
+
+export async function PATCH(request: NextRequest) {
+  const headers = { "Cache-Control": "no-store" };
+  if (!verifyAdminSession(request.cookies.get(ADMIN_SESSION_COOKIE)?.value)) {
+    return NextResponse.json({ success: false, error: "يلزم تسجيل الدخول لحفظ المتابعة" }, { status: 401, headers });
+  }
+  if (!supabase) return NextResponse.json({ success: false, error: "الاتصال بقاعدة البيانات غير متاح" }, { status: 503, headers });
+  try {
+    const body = await request.json();
+    if (!/^[1-9]\d*$/.test(String(body.id)) || !isFollowUp(body.follow_up) || !(body.expected_notes === null || typeof body.expected_notes === "string")) {
+      return NextResponse.json({ success: false, error: "راجع حقول المتابعة والتواريخ؛ موعد المتابعة لا يسبق آخر تواصل" }, { status: 400, headers });
+    }
+    const { data: existing, error: readError } = await supabase.from("survey_responses").select("notes").eq("id", body.id).maybeSingle();
+    if (readError) throw readError;
+    if (!existing) return NextResponse.json({ success: false, error: "السجل غير موجود" }, { status: 404, headers });
+    if (existing.notes !== body.expected_notes) return NextResponse.json({ success: false, error: "تم تحديث السجل من مستخدم آخر. حدّث البيانات وأعد المحاولة." }, { status: 409, headers });
+    const followUp = {
+      owner: body.follow_up.owner.trim(), lastContact: body.follow_up.lastContact,
+      status: body.follow_up.status, needs: body.follow_up.needs.trim(),
+      nextAction: body.follow_up.nextAction.trim(), nextDate: body.follow_up.nextDate,
+    };
+    let update = supabase.from("survey_responses").update({ notes: saveFollowUp(existing.notes, followUp) }).eq("id", body.id);
+    update = existing.notes === null ? update.is("notes", null) : update.eq("notes", existing.notes);
+    const { data, error } = await update.select("id,notes").maybeSingle();
+    if (error) throw error;
+    if (!data) return NextResponse.json({ success: false, error: "تغير السجل أثناء الحفظ. حدّث البيانات وأعد المحاولة." }, { status: 409, headers });
+    return NextResponse.json({ success: true, data }, { headers });
+  } catch {
+    return NextResponse.json({ success: false, error: "تعذر حفظ المتابعة. حاول مجددًا." }, { status: 500, headers });
   }
 }
