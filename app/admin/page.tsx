@@ -3,6 +3,7 @@
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { getRecordType, getResponseSource, isCustomerRecord } from "@/lib/response-source";
+import { displayPhone, whatsappPhone } from "@/lib/phone";
 
 interface ResponseItem {
   id: string;
@@ -273,12 +274,8 @@ export default function AdminDashboard() {
 
   // --- دالة إنشاء رابط الواتساب المباشر ---
   const getWhatsAppLink = (phone: string, name: string, invoice?: string | null) => {
-    let cleanPhone = phone.replace(/\D/g, "");
-    if (cleanPhone.startsWith("0")) {
-      cleanPhone = "218" + cleanPhone.substring(1);
-    } else if (!cleanPhone.startsWith("218")) {
-      cleanPhone = "218" + cleanPhone;
-    }
+    const cleanPhone = whatsappPhone(phone);
+    if (!cleanPhone) return undefined;
     const message = encodeURIComponent(
       `أهلاً بك أ. ${name}، نحن فريق خدمة العملاء بشركة قرارة للرخام والجرانيت. يسعدنا التواصل معكم ومتابعة احتياجاتكم${invoice ? ` بخصوص الفاتورة: ${invoice}` : ""}.`
     );
@@ -619,7 +616,7 @@ export default function AdminDashboard() {
                         </td>
                         <td className="p-4">
                           <div className="font-bold text-white">{item.full_name}</div>
-                          <div className="text-xs text-slate-400 font-mono mt-0.5">{item.phone}</div>
+                          <div dir="ltr" className="text-xs text-slate-400 font-mono mt-0.5">{displayPhone(item.phone)}</div>
                           {item.visitor_role && <div className="text-xs text-amber-500/80 mt-0.5">{item.visitor_role}</div>}
                         </td>
                         <td className="p-4">
@@ -656,12 +653,13 @@ export default function AdminDashboard() {
                           <div className="flex items-center justify-center gap-2">
                             <a
                               href={getWhatsAppLink(item.phone, item.full_name, item.invoice_no)}
+                              aria-disabled={!whatsappPhone(item.phone)}
                               target="_blank"
                               rel="noreferrer"
                               className="bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white px-2.5 py-1.5 rounded-lg text-xs font-bold transition border border-emerald-500/30 flex items-center gap-1"
-                              title="تواصل مباشر عبر الواتساب"
+                              title={whatsappPhone(item.phone) ? "تواصل مباشر عبر الواتساب" : "رقم الهاتف يحتاج مراجعة"}
                             >
-                              💬 واتساب
+                              {whatsappPhone(item.phone) ? "💬 واتساب" : "الهاتف يحتاج مراجعة"}
                             </a>
                             <button
                               onClick={() => setSelectedItem(item)}
@@ -712,7 +710,7 @@ export default function AdminDashboard() {
                 <h3 className="text-xs font-extrabold text-slate-400 uppercase">البيانات الأساسية</h3>
                 <div className="grid grid-cols-2 gap-3 text-sm">
                   <div><span className="text-slate-500">الاسم: </span><span className="font-bold text-white">{selectedItem.full_name}</span></div>
-                  <div><span className="text-slate-500">الهاتف: </span><span className="font-mono text-amber-400">{selectedItem.phone}</span></div>
+                  <div><span className="text-slate-500">الهاتف: </span><span dir="ltr" className="font-mono text-amber-400">{displayPhone(selectedItem.phone)}</span></div>
                   <div><span className="text-slate-500">الصفة: </span><span className="text-slate-300">{selectedItem.visitor_role || "غير محدد"}</span></div>
                   <div><span className="text-slate-500">تعامل سابق: </span><span className="text-slate-300">{selectedItem.previous_dealing || "غير محدد"}</span></div>
                   <div><span className="text-slate-500">تقييم المبيعات: </span><span className="text-slate-300">{selectedItem.sales_contact || "غير محدد"}</span></div>
@@ -780,11 +778,12 @@ export default function AdminDashboard() {
               <div className="pt-2 flex gap-3">
                 <a
                   href={getWhatsAppLink(selectedItem.phone, selectedItem.full_name, selectedItem.invoice_no)}
+                  aria-disabled={!whatsappPhone(selectedItem.phone)}
                   target="_blank"
                   rel="noreferrer"
                   className="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-center font-bold py-2.5 rounded-xl transition text-sm flex justify-center items-center gap-2"
                 >
-                  💬 فتح دردشة واتساب للعميل
+                  {whatsappPhone(selectedItem.phone) ? "💬 فتح دردشة واتساب للعميل" : "رقم الهاتف يحتاج مراجعة قبل التواصل"}
                 </a>
                 <button
                   onClick={() => setSelectedItem(null)}
