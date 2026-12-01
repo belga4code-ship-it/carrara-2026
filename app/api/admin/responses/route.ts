@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { ADMIN_SESSION_COOKIE, verifyAdminSession } from "@/lib/admin-auth";
-import { VIP_CUSTOMER_SOURCE } from "@/lib/response-source";
+import { CUSTOMER_SOURCES, VIP_CUSTOMER_SOURCE } from "@/lib/response-source";
 import { isFollowUp, saveFollowUp } from "@/lib/follow-up";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -72,7 +72,7 @@ export async function GET(request: NextRequest) {
     }
 
     return NextResponse.json(
-      { success: true, data: dataWithAttachments, customer_source: VIP_CUSTOMER_SOURCE },
+      { success: true, data: dataWithAttachments, customer_source: VIP_CUSTOMER_SOURCE, customer_sources: CUSTOMER_SOURCES },
       { status: 200, headers: { "Cache-Control": "no-store" } }
     );
   } catch {

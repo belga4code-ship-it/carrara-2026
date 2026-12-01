@@ -2,7 +2,7 @@
 
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 import Image from "next/image";
-import { getRecordType, getResponseSource, isCustomerRecord } from "@/lib/response-source";
+import { getCustomerEmployee, getRecordType, getResponseSource, isCustomerRecord } from "@/lib/response-source";
 import { displayPhone, whatsappPhone } from "@/lib/phone";
 import { FOLLOW_UP_STATUSES, type FollowUp, emptyFollowUp, getFollowUp, isDue, tripoliToday, visibleNotes } from "@/lib/follow-up";
 
@@ -303,7 +303,7 @@ export default function AdminDashboard() {
     if (!cleanPhone || getFollowUp(item.notes).status === "طلب وقف التواصل") return undefined;
     const message = encodeURIComponent(
       isCustomerRecord(item)
-        ? "السلام عليكم، معاكم فريق شركة قرارة من فرع السبعة، بالتنسيق مع الأستاذ محمد الشبه. حابين نطمنوا عليكم ونعرفوا لو عندكم مشروع حالي أو احتياج للرخام والجرانيت نقدروا نساعدوكم فيه. هل يناسبكم التواصل هنا؟"
+        ? `السلام عليكم، معاكم فريق شركة قرارة من فرع السبعة، بالتنسيق مع الأستاذ ${getCustomerEmployee(item)}. حابين نطمنوا عليكم ونعرفوا لو عندكم مشروع حالي أو احتياج للرخام والجرانيت نقدروا نساعدوكم فيه. هل يناسبكم التواصل هنا؟`
         : `أهلاً بك أ. ${item.full_name}، نحن فريق خدمة العملاء بشركة قرارة للرخام والجرانيت. يسعدنا التواصل معكم ومتابعة احتياجاتكم${item.invoice_no ? ` بخصوص الفاتورة: ${item.invoice_no}` : ""}.`
     );
     return `https://wa.me/${cleanPhone}?text=${message}`;
