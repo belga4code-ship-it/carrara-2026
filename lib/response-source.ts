@@ -6,6 +6,7 @@ export const CUSTOMER_SOURCES = [VIP_CUSTOMER_SOURCE, MALEK_CUSTOMER_SOURCE] as 
 type SourceRecord = { notes: string | null; has_problem: boolean };
 
 export function isCustomerRecord(item: SourceRecord) {
+  if (item.notes?.split(/\r?\n/).includes("نوع السجل: استبيان رأي العملاء")) return false;
   return CUSTOMER_SOURCES.some((source) => item.notes?.split(/\r?\n/).includes(`مصدر البيانات: ${source}`));
 }
 

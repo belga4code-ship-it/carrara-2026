@@ -5,6 +5,7 @@ import Image from "next/image";
 import { getCustomerEmployee, getRecordType, getResponseSource, isCustomerRecord } from "@/lib/response-source";
 import { displayPhone, whatsappPhone } from "@/lib/phone";
 import { FOLLOW_UP_STATUSES, type FollowUp, emptyFollowUp, getFollowUp, isDue, tripoliToday, visibleNotes } from "@/lib/follow-up";
+import { getOpinionPath } from "@/lib/customer-opinion";
 
 interface ResponseItem {
   id: string;
@@ -70,6 +71,7 @@ export default function AdminDashboard() {
   const [followUp, setFollowUp] = useState<FollowUp>(emptyFollowUp);
   const [followUpFilter, setFollowUpFilter] = useState("all");
   const [ownerFilter, setOwnerFilter] = useState("all");
+  const [recordTypeFilter, setRecordTypeFilter] = useState("all");
   const [savingFollowUp, setSavingFollowUp] = useState(false);
   const [followUpMessage, setFollowUpMessage] = useState("");
   const [followUpError, setFollowUpError] = useState("");
@@ -237,7 +239,7 @@ export default function AdminDashboard() {
       "المنتجات والخامات التي تحتاج معلومات",
       "تقييم تجربة الفرع أو الجناح",
       "المنتجات المهتم بها",
-      "ملاحظات إضافية", "مسؤول المتابعة", "تاريخ آخر تواصل", "نتيجة المتابعة", "احتياج العميل", "الخطوة القادمة", "موعد المتابعة القادمة"
+      "ملاحظات إضافية", "مسؤول المتابعة", "تاريخ آخر تواصل", "نتيجة المتابعة", "احتياج العميل", "الخطوة القادمة", "موعد المتابعة القادمة", "تقييم الشركة", "رابط استبيان الرأي", "رابط دعوة واتساب"
     ];
 
     // تنظيف النصوص لمنع انكسار أسطر Excel
@@ -272,7 +274,10 @@ export default function AdminDashboard() {
       cleanCell(getBranchRatingFromNotes(item.notes)),
       cleanCell(Array.isArray(item.interests) ? item.interests.join(" - ") : "-"),
       cleanCell(visibleNotes(item.notes) || "-"),
-      ...[getFollowUp(item.notes).owner, getFollowUp(item.notes).lastContact, getFollowUp(item.notes).status, getFollowUp(item.notes).needs, getFollowUp(item.notes).nextAction, getFollowUp(item.notes).nextDate].map(cleanCell)
+      ...[getFollowUp(item.notes).owner, getFollowUp(item.notes).lastContact, getFollowUp(item.notes).status, getFollowUp(item.notes).needs, getFollowUp(item.notes).nextAction, getFollowUp(item.notes).nextDate].map(cleanCell),
+      cleanCell(item.notes?.split(/\r?\n/).find((line) => line.startsWith("تقييم الشركة:"))?.slice("تقييم الشركة:".length).trim() || "-"),
+      cleanCell(isCustomerRecord(item) && getOpinionPath(getResponseSource(item)) ? `${window.location.origin}${getOpinionPath(getResponseSource(item))}` : "-"),
+      cleanCell(getOpinionInvite(item) || "-")
     ]);
 
     // إضافة توجيه sep=, لإجبار الإكسيل على الفصل بالفاصلة بشكل متناسق
@@ -298,15 +303,24 @@ export default function AdminDashboard() {
   };
 
   // --- دالة إنشاء رابط الواتساب المباشر ---
+  const stoppedPhones = new Set(responses.filter((item) => getFollowUp(item.notes).status === "طلب وقف التواصل").map((item) => whatsappPhone(item.phone)).filter(Boolean));
+  const contactStopped = (item: ResponseItem) => stoppedPhones.has(whatsappPhone(item.phone));
   const getWhatsAppLink = (item: ResponseItem) => {
     const cleanPhone = whatsappPhone(item.phone);
-    if (!cleanPhone || getFollowUp(item.notes).status === "طلب وقف التواصل") return undefined;
+    if (!cleanPhone || contactStopped(item)) return undefined;
     const message = encodeURIComponent(
       isCustomerRecord(item)
         ? `السلام عليكم، معاكم فريق شركة قرارة من فرع السبعة، بالتنسيق مع الأستاذ ${getCustomerEmployee(item)}. حابين نطمنوا عليكم ونعرفوا لو عندكم مشروع حالي أو احتياج للرخام والجرانيت نقدروا نساعدوكم فيه. هل يناسبكم التواصل هنا؟`
         : `أهلاً بك أ. ${item.full_name}، نحن فريق خدمة العملاء بشركة قرارة للرخام والجرانيت. يسعدنا التواصل معكم ومتابعة احتياجاتكم${item.invoice_no ? ` بخصوص الفاتورة: ${item.invoice_no}` : ""}.`
     );
     return `https://wa.me/${cleanPhone}?text=${message}`;
+  };
+  const getOpinionInvite = (item: ResponseItem) => {
+    const path = getOpinionPath(getResponseSource(item));
+    if (!isCustomerRecord(item) || !path || !getWhatsAppLink(item)) return undefined;
+    const origin = typeof window === "undefined" ? "https://carrara-feedback2026.netlify.app" : window.location.origin;
+    const message = `السلام عليكم، معاكم فريق شركة قرارة، فرع السبعة، بالتنسيق مع الأستاذ ${getCustomerEmployee(item)}. يهمنا نسمعوا رأيكم في تعاملنا ومنتجاتنا وخدمتنا. نتمنوا تشاركونا تقييمكم في الاستبيان المختصر:\n${origin}${path}\nملاحظاتكم تساعدنا نتحسن. شكرًا لوقتكم، وإذا ما ترغبوش في التواصل بلغونا ونوقفوه.`;
+    return `https://wa.me/${whatsappPhone(item.phone)}?text=${encodeURIComponent(message)}`;
   };
 
   // --- حسابات الإحصائيات والنسب المئوية ---
@@ -327,6 +341,7 @@ export default function AdminDashboard() {
       const matchesFollowUp = followUpFilter === "all" || (followUpFilter === "due" ? isDue(follow, today) : follow.status === followUpFilter);
       return matchesTab && matchesSearch && matchesDate &&
         matchesFollowUp && (ownerFilter === "all" || follow.owner === ownerFilter) &&
+        (recordTypeFilter === "all" || getRecordType(item) === recordTypeFilter) &&
         (sourceFilter === "all" || getResponseSource(item) === sourceFilter) &&
         (branchFilter === "all" || item.branch === branchFilter) &&
         (roleFilter === "all" || item.visitor_role === roleFilter) &&
@@ -335,6 +350,25 @@ export default function AdminDashboard() {
     .sort((a, b) => (sortOrder === "newest" ? 1 : -1) * (new Date(b.created_at).getTime() - new Date(a.created_at).getTime()));
 
   const totalCount = filteredResponses.length;
+  const invitationContacts = new Map<string, { name: string; source: string; sources: Set<string>; invite: string; survey: string }>();
+  filteredResponses.forEach((item) => {
+    const invite = getOpinionInvite(item);
+    const phone = whatsappPhone(item.phone);
+    if (!invite || !phone) return;
+    const existing = invitationContacts.get(phone);
+    if (existing) { existing.sources.add(getResponseSource(item)); return; }
+    invitationContacts.set(phone, { name: item.full_name, source: getResponseSource(item), sources: new Set([getResponseSource(item)]), invite, survey: `${window.location.origin}${getOpinionPath(getResponseSource(item))}` });
+  });
+  const exportInvitations = () => {
+    if (!invitationContacts.size) { alert("لا توجد أرقام صالحة لدعوات الاستبيان ضمن الفلاتر الحالية."); return; }
+    const quote = (value: string) => `"${value.replace(/"/g, '""').replace(/[\r\n]+/g, " ")}"`;
+    const csv = "\uFEFFsep=,\r\n" + [
+      ["الهاتف الدولي", "الأسماء والمشاريع", "المصادر المرتبطة", "مصدر رابط الاستبيان", "رابط الاستبيان", "رابط دعوة واتساب"],
+      ...Array.from(invitationContacts, ([phone, entry]) => [phone, entry.name, Array.from(entry.sources).join(" / "), entry.source, entry.survey, entry.invite]),
+    ].map((row) => row.map(quote).join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+    const link = document.createElement("a"); link.href = url; link.download = "دعوات_استبيان_قرارة_بدون_تكرار.csv"; document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+  };
   const totalComplaints = filteredResponses.filter((r) => r.has_problem).length;
   const totalCustomers = filteredResponses.filter(isCustomerRecord).length;
   const totalSurveys = totalCount - totalComplaints - totalCustomers;
@@ -419,7 +453,9 @@ export default function AdminDashboard() {
   const interestStats = getInterestsDistribution();
   const informationRatingStats = getNotesDistribution("وضوح معلومات المنتجات والخامات:");
   const branchExperienceStats = getNotesDistribution(["تقييم تجربة الفرع:", "تقييم تجربة جناح المعرض:"]);
+  const companyRatingStats = getNotesDistribution("تقييم الشركة:");
   const analyticsCards = [
+    { title: "رأي العملاء في شركة قرارة", icon: "★", stats: companyRatingStats },
     { title: "مصادر البيانات", icon: "⌖", stats: sourceStats },
     { title: "جودة المنتجات والتشطيب", icon: "✦", stats: qualityStats },
     { title: "توفر الخيارات المناسبة", icon: "✓", stats: varietyStats },
@@ -558,6 +594,9 @@ export default function AdminDashboard() {
           <select aria-label="تصفية حسب مصدر البيانات" value={sourceFilter} onChange={(e) => setSourceFilter(e.target.value)} className="dashboard-filter-input">
             <option value="all">جميع مصادر البيانات</option>{sources.map((source) => <option key={source} value={source}>{source}</option>)}
           </select>
+          <select aria-label="تصفية حسب نوع السجل" value={recordTypeFilter} onChange={(e) => setRecordTypeFilter(e.target.value)} className="dashboard-filter-input">
+            <option value="all">كل أنواع السجلات</option><option>قاعدة عملاء</option><option>استبيان</option><option>شكوى</option>
+          </select>
           <select aria-label="تصفية حسب الفرع" value={branchFilter} onChange={(e) => setBranchFilter(e.target.value)} className="dashboard-filter-input">
             <option value="all">جميع الفروع</option>{branches.map((branch) => <option key={branch} value={branch}>{branch}</option>)}
           </select>
@@ -581,9 +620,14 @@ export default function AdminDashboard() {
           </select>
           <div className="dashboard-filter-summary">
             <span>النتائج المعروضة</span><strong>{filteredResponses.length} <small>من {responses.length}</small></strong>
-            <button type="button" onClick={() => { setSearchTerm(""); setBranchFilter("all"); setSourceFilter("all"); setRoleFilter("all"); setProjectFilter("all"); setPeriodFilter("all"); setSortOrder("newest"); setFollowUpFilter("all"); setOwnerFilter("all"); }}>مسح الفلاتر</button>
+            <button type="button" onClick={() => { setSearchTerm(""); setBranchFilter("all"); setSourceFilter("all"); setRoleFilter("all"); setProjectFilter("all"); setPeriodFilter("all"); setSortOrder("newest"); setFollowUpFilter("all"); setOwnerFilter("all"); setRecordTypeFilter("all"); }}>مسح الفلاتر</button>
           </div>
         </div>
+
+        {totalCustomers > 0 && <div className="rounded-2xl border border-amber-700/40 bg-amber-950/20 p-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm leading-7">دعوات استبيان الرأي: {invitationContacts.size} رقم صالح بدون تكرار ضمن الفلاتر الحالية. افتح واتساب الشركة ثم أرسل الدعوة يدويًا من السجل الكامل.</p>
+          <button onClick={exportInvitations} className="rounded-xl bg-amber-500 px-4 py-2 text-sm font-bold text-slate-950">تصدير دعوات الاستبيان</button>
+        </div>}
 
         {/* قسم 1: لوحة التحليلات والرسومات البيانية */}
         {activeTab === "analytics" && (
@@ -700,7 +744,7 @@ export default function AdminDashboard() {
                               className="bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white px-2.5 py-1.5 rounded-lg text-xs font-bold transition border border-emerald-500/30 flex items-center gap-1"
                               title={whatsappPhone(item.phone) ? "تواصل مباشر عبر الواتساب" : "رقم الهاتف يحتاج مراجعة"}
                             >
-                              {getFollowUp(item.notes).status === "طلب وقف التواصل" ? "التواصل موقوف" : whatsappPhone(item.phone) ? "💬 واتساب" : "الهاتف يحتاج مراجعة"}
+                              {contactStopped(item) ? "التواصل موقوف" : whatsappPhone(item.phone) ? "💬 واتساب" : "الهاتف يحتاج مراجعة"}
                             </a>
                             <button
                               onClick={() => openDetails(item)}
@@ -708,6 +752,7 @@ export default function AdminDashboard() {
                             >
                               عرض
                             </button>
+                            {getOpinionInvite(item) && <a href={getOpinionInvite(item)} target="_blank" rel="noreferrer" className="rounded-lg border border-amber-600/40 bg-amber-500/10 px-2.5 py-1.5 text-xs font-bold text-amber-400">دعوة للاستبيان</a>}
                           </div>
                         </td>
                       </tr>
@@ -772,7 +817,7 @@ export default function AdminDashboard() {
                 </div>
                 <label className="block text-sm">احتياج العميل<textarea aria-label="احتياج العميل" maxLength={2000} rows={3} value={followUp.needs} onChange={(e) => setFollowUp({ ...followUp, needs: e.target.value })} className="dashboard-filter-input mt-1 w-full" /></label>
                 <label className="block text-sm">الخطوة القادمة<textarea aria-label="الخطوة القادمة" maxLength={1000} rows={2} value={followUp.nextAction} onChange={(e) => setFollowUp({ ...followUp, nextAction: e.target.value })} className="dashboard-filter-input mt-1 w-full" /></label>
-                <p className="text-xs text-slate-400">الرسائل يدوية. تسجيل «طلب وقف التواصل» يوقف زر واتساب لهذا السجل بعد الحفظ.</p>
+                <p className="text-xs text-slate-400">الرسائل يدوية. تسجيل «طلب وقف التواصل» يوقف روابط واتساب لهذا الرقم في جميع المصادر بعد الحفظ.</p>
                 {followUpError && <p role="alert" className="text-red-400 text-sm">{followUpError}</p>}
                 {followUpMessage && <p role="status" className="text-emerald-400 text-sm">{followUpMessage}</p>}
                 <button disabled={savingFollowUp} className="rounded-xl bg-amber-500 px-5 py-2 font-bold text-slate-950 disabled:opacity-50">{savingFollowUp ? "جارٍ الحفظ..." : "حفظ المتابعة"}</button>
@@ -833,6 +878,7 @@ export default function AdminDashboard() {
               )}
 
               <div className="pt-2 flex gap-3">
+                {getOpinionInvite(selectedItem) && <a href={getOpinionInvite(selectedItem)} target="_blank" rel="noreferrer" className="rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-slate-950">دعوة للاستبيان عبر واتساب</a>}
                 <a
                   href={getWhatsAppLink(selectedItem)}
                   aria-disabled={!getWhatsAppLink(selectedItem)}
@@ -840,7 +886,7 @@ export default function AdminDashboard() {
                   rel="noreferrer"
                   className="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-center font-bold py-2.5 rounded-xl transition text-sm flex justify-center items-center gap-2"
                 >
-                  {getFollowUp(selectedItem.notes).status === "طلب وقف التواصل" ? "التواصل موقوف بطلب العميل" : whatsappPhone(selectedItem.phone) ? "💬 فتح دردشة واتساب للعميل" : "رقم الهاتف يحتاج مراجعة قبل التواصل"}
+                  {contactStopped(selectedItem) ? "التواصل موقوف بطلب العميل" : whatsappPhone(selectedItem.phone) ? "💬 فتح دردشة واتساب للعميل" : "رقم الهاتف يحتاج مراجعة قبل التواصل"}
                 </a>
                 <button
                   onClick={() => setSelectedItem(null)} disabled={savingFollowUp}
@@ -869,6 +915,7 @@ export default function AdminDashboard() {
           <span>النطاق: {branchFilter === "all" ? "جميع الفروع" : branchFilter}</span>
           <span>المصدر: {sourceFilter === "all" ? "جميع مصادر البيانات" : sourceFilter}</span>
           <span>المتابعة: {followUpFilter === "all" ? "كل الحالات" : followUpFilter === "due" ? "مستحقة أو متأخرة" : followUpFilter} | المسؤول: {ownerFilter === "all" ? "الكل" : ownerFilter}</span>
+          <span>نوع السجل: {recordTypeFilter === "all" ? "كل الأنواع" : recordTypeFilter}</span>
         </div>
       </header>
 
