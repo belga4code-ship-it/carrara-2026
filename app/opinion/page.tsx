@@ -5,6 +5,26 @@ import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { getOpinionCampaign, OPINION_RATINGS, OPINION_EXPERIENCES, OPINION_REASONS, opinionQuestions, hasNegativeOpinion } from "@/lib/customer-opinion";
 
+function ChoiceGroup({ name, label, value, options, onChange }: {
+  name: string; label: string; value: string;
+  options: readonly (string | { value: string; label: string })[];
+  onChange: (value: string) => void;
+}) {
+  return <fieldset className="space-y-3">
+    <legend className="mb-2 text-sm font-bold leading-7">{label} <span className="text-red-600">*</span></legend>
+    <div className="grid grid-cols-2 gap-2">
+      {options.map((option) => {
+        const choice = typeof option === "string" ? { value: option, label: option } : option;
+        const selected = choice.value === value;
+        return <label key={choice.value} className={`flex min-h-14 cursor-pointer items-center gap-2 rounded-xl border-2 p-3 text-sm font-semibold leading-6 transition focus-within:ring-2 focus-within:ring-yellow-500/50 ${selected ? "border-yellow-500 bg-yellow-950/40 text-yellow-100" : "border-slate-700 text-slate-200 hover:bg-slate-800/70"}`}>
+          <input type="radio" required name={name} value={choice.value} checked={selected} onChange={() => onChange(choice.value)} className="h-4 w-4 shrink-0 accent-yellow-600" />
+          <span>{choice.label}</span>
+        </label>;
+      })}
+    </div>
+  </fieldset>;
+}
+
 function OpinionForm() {
   const params = useSearchParams();
   const campaign = getOpinionCampaign(params.get("campaign") || "");
@@ -34,14 +54,14 @@ function OpinionForm() {
       </header>
       {preview && <p role="note" className="rounded-xl border border-amber-500 bg-amber-500/10 p-3 text-sm font-bold">وضع تجريبي: الإجابات لن تُحفظ ولن تدخل في الإحصائيات.</p>}
       {!campaign ? <p role="alert">رابط الاستبيان غير مكتمل. افتح الرابط الذي وصلك من الشركة.</p> : sent ? <div role="status" className="rounded-2xl border border-emerald-600 p-6 text-center space-y-2"><h2 className="font-bold text-xl text-emerald-400">{preview ? "اكتملت التجربة" : "شكرًا على رأيك"}</h2><p>{preview ? "الاستبيان يعمل، ولم نحفظ الإجابات في الإحصائيات." : "وصلنا تقييمك، ونقدّر وقتك وملاحظاتك."}</p></div> : <form onSubmit={submit} className="space-y-5">
-        <label className="block text-sm font-bold space-y-2"><span>آخر تعامل ليك مع قرارة كان شن؟ *</span><select required aria-label="نوع التجربة" value={answers.experience} onChange={(e) => setAnswers({ ...answers, experience: e.target.value, overall: "", service: "", quality: "", price: "", reason: "", reasonDetails: "" })} className="dashboard-filter-input w-full"><option value="">اختر نوع تجربتك</option>{OPINION_EXPERIENCES.map((value) => <option key={value}>{value}</option>)}</select></label>
+        <ChoiceGroup name="experience" label="آخر تعامل ليك مع قرارة كان شن؟" value={answers.experience} options={OPINION_EXPERIENCES} onChange={(value) => setAnswers((current) => ({ ...current, experience: value, overall: "", service: "", quality: "", price: "", reason: "", reasonDetails: "" }))} />
         {answers.experience === "ما تعاملتش بعد" && <p className="text-sm text-slate-400">نرحّب بملاحظاتك وتوقعاتك، وما نطلبوش منك تقييم تجربة ما جرّبتهاش.</p>}
-        {questions.map(({ key, label, allowNotTried }) => <label key={key} className="block text-sm font-bold space-y-2"><span>{label} *</span><select required aria-label={label} value={answers[key]} onChange={(e) => setAnswers({ ...answers, [key]: e.target.value })} className="dashboard-filter-input w-full"><option value="">اختر تقييمك</option>{OPINION_RATINGS.map((rating) => <option key={rating}>{rating}</option>)}{allowNotTried && <option>لم أجرب</option>}</select></label>)}
-        {negative && <section className="rounded-xl border border-amber-700/40 p-4 space-y-3"><label className="block text-sm font-bold space-y-2"><span>شن السبب الرئيسي لعدم رضاك؟ *</span><select required aria-label="سبب عدم الرضا" value={answers.reason} onChange={(e) => setAnswers({ ...answers, reason: e.target.value })} className="dashboard-filter-input w-full"><option value="">اختر السبب الرئيسي</option>{OPINION_REASONS.map((reason) => <option key={reason}>{reason}</option>)}</select></label><label className="block text-sm space-y-2"><span>لو تحب وضّح أكثر (اختياري)</span><textarea aria-label="توضيح سبب عدم الرضا" rows={2} maxLength={1000} value={answers.reasonDetails} onChange={(e) => setAnswers({ ...answers, reasonDetails: e.target.value })} className="dashboard-filter-input w-full" /></label></section>}
+        {questions.map(({ key, label, allowNotTried }) => <ChoiceGroup key={key} name={key} label={label} value={answers[key]} options={allowNotTried ? [...OPINION_RATINGS, "لم أجرب"] : OPINION_RATINGS} onChange={(value) => setAnswers((current) => ({ ...current, [key]: value }))} />)}
+        {negative && <section className="rounded-xl border border-amber-700/40 p-4 space-y-3"><ChoiceGroup name="reason" label="شن السبب الرئيسي لعدم رضاك؟" value={answers.reason} options={OPINION_REASONS} onChange={(value) => setAnswers((current) => ({ ...current, reason: value }))} /><label className="block text-sm space-y-2"><span>لو تحب وضّح أكثر (اختياري)</span><textarea aria-label="توضيح سبب عدم الرضا" rows={2} maxLength={1000} value={answers.reasonDetails} onChange={(e) => setAnswers({ ...answers, reasonDetails: e.target.value })} className="dashboard-filter-input w-full" /></label></section>}
         <label className="block text-sm font-bold space-y-2"><span>شن أهم حاجة تحب نحسّنوها؟ (اختياري)</span><textarea aria-label="ملاحظات التحسين" rows={3} maxLength={2000} value={answers.comments} onChange={(e) => setAnswers({ ...answers, comments: e.target.value })} className="dashboard-filter-input w-full" /></label>
         <div className="border-t border-slate-700 pt-4 space-y-3">
           <label className="block text-sm">الاسم (اختياري)<input aria-label="الاسم اختياري" autoComplete="name" maxLength={255} value={answers.name} onChange={(e) => setAnswers({ ...answers, name: e.target.value })} className="dashboard-filter-input mt-1 w-full" /></label>
-          <label className="block text-sm font-bold space-y-2"><span>تحب مسؤول من قرارة يتواصل معاك بخصوص ملاحظتك؟ *</span><select required aria-label="الموافقة على التواصل" value={answers.followUpConsent} onChange={(e) => setAnswers({ ...answers, followUpConsent: e.target.value, phone: "" })} className="dashboard-filter-input w-full"><option value="">اختر إجابتك</option><option value="yes">نعم، نرغب في التواصل</option><option value="no">لا، شكرًا</option></select></label>
+          <ChoiceGroup name="followUpConsent" label="تحب مسؤول من قرارة يتواصل معاك بخصوص ملاحظتك؟" value={answers.followUpConsent} options={[{ value: "yes", label: "نعم، نرغب في التواصل" }, { value: "no", label: "لا، شكرًا" }]} onChange={(value) => setAnswers((current) => ({ ...current, followUpConsent: value, phone: "" }))} />
           {answers.followUpConsent === "yes" && <label className="block text-sm">رقم الهاتف للتواصل بشأن ملاحظتك *<input required aria-label="رقم الهاتف للتواصل" type="tel" autoComplete="tel" dir="ltr" placeholder="09XXXXXXXX أو +2189XXXXXXXX" value={answers.phone} onChange={(e) => setAnswers({ ...answers, phone: e.target.value })} className="dashboard-filter-input mt-1 w-full" /></label>}
           <p className="text-xs text-slate-400">اختيار «لا» ما يمنعش مشاركتك. الموافقة خاصة بمتابعة ملاحظتك.</p>
         </div>
