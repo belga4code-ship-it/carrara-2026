@@ -239,7 +239,7 @@ export default function AdminDashboard() {
       "المنتجات والخامات التي تحتاج معلومات",
       "تقييم تجربة الفرع أو الجناح",
       "المنتجات المهتم بها",
-      "ملاحظات إضافية", "مسؤول المتابعة", "تاريخ آخر تواصل", "نتيجة المتابعة", "احتياج العميل", "الخطوة القادمة", "موعد المتابعة القادمة", "تقييم الشركة", "رابط استبيان الرأي", "رابط دعوة واتساب"
+      "ملاحظات إضافية", "مسؤول المتابعة", "تاريخ آخر تواصل", "نتيجة المتابعة", "احتياج العميل", "الخطوة القادمة", "موعد المتابعة القادمة", "تقييم الشركة", "رابط استبيان الرأي", "رابط دعوة واتساب", "نوع التجربة", "سبب عدم الرضا", "الموافقة على متابعة الملاحظة"
     ];
 
     // تنظيف النصوص لمنع انكسار أسطر Excel
@@ -277,7 +277,8 @@ export default function AdminDashboard() {
       ...[getFollowUp(item.notes).owner, getFollowUp(item.notes).lastContact, getFollowUp(item.notes).status, getFollowUp(item.notes).needs, getFollowUp(item.notes).nextAction, getFollowUp(item.notes).nextDate].map(cleanCell),
       cleanCell(item.notes?.split(/\r?\n/).find((line) => line.startsWith("تقييم الشركة:"))?.slice("تقييم الشركة:".length).trim() || "-"),
       cleanCell(isCustomerRecord(item) && getOpinionPath(getResponseSource(item)) ? `${window.location.origin}${getOpinionPath(getResponseSource(item))}` : "-"),
-      cleanCell(getOpinionInvite(item) || "-")
+      cleanCell(getOpinionInvite(item) || "-"),
+      ...["نوع التجربة:", "سبب عدم الرضا:", "موافقة على التواصل بشأن الملاحظة:"].map((prefix) => cleanCell(item.notes?.split(/\r?\n/).find((line) => line.startsWith(prefix))?.slice(prefix.length).trim() || "-"))
     ]);
 
     // إضافة توجيه sep=, لإجبار الإكسيل على الفصل بالفاصلة بشكل متناسق
@@ -454,8 +455,12 @@ export default function AdminDashboard() {
   const informationRatingStats = getNotesDistribution("وضوح معلومات المنتجات والخامات:");
   const branchExperienceStats = getNotesDistribution(["تقييم تجربة الفرع:", "تقييم تجربة جناح المعرض:"]);
   const companyRatingStats = getNotesDistribution("تقييم الشركة:");
+  const dissatisfactionStats = getNotesDistribution("سبب عدم الرضا:");
+  const opinionContactStats = getNotesDistribution("موافقة على التواصل بشأن الملاحظة:");
   const analyticsCards = [
     { title: "رأي العملاء في شركة قرارة", icon: "★", stats: companyRatingStats },
+    { title: "أسباب عدم الرضا", icon: "!", stats: dissatisfactionStats },
+    { title: "طلب التواصل بشأن الملاحظة", icon: "☎", stats: opinionContactStats },
     { title: "مصادر البيانات", icon: "⌖", stats: sourceStats },
     { title: "جودة المنتجات والتشطيب", icon: "✦", stats: qualityStats },
     { title: "توفر الخيارات المناسبة", icon: "✓", stats: varietyStats },
@@ -497,6 +502,7 @@ export default function AdminDashboard() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+            <a href={`${getOpinionPath(sourceFilter) || "/opinion?campaign=shobah"}&preview=1`} target="_blank" rel="noreferrer" className="rounded-xl border border-amber-700/50 px-4 py-2.5 text-sm font-bold text-amber-400">تجربة الاستبيان بدون حفظ</a>
             <button
               onClick={exportToPdf}
               className="bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 px-4 py-2.5 rounded-xl text-sm font-black transition flex items-center gap-2 shadow-lg shadow-amber-500/20"
