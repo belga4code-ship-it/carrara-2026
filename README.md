@@ -20,6 +20,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## الكتالوج الإلكتروني
+
+يفتح الكتالوج على `/catalog`، وتخدمه `public/catalog.html` مع صور مستقلة في `public/catalog-assets/`. تتوفر روابطه من الاستبيان العام واستبيان رأي العملاء في تبويب جديد. جميع اختيارات الخامات تُحفظ في متصفح الزائر فقط.
+
+لتحديثه من النسخة المستقلة بعد مراجعتها، شغّل `python scripts/prepare_catalog_for_netlify.py`، ثم ابنِ التطبيق وانشره عبر مستودع الموقع المرتبط بـ Netlify. يتطلب التجهيز وجود الملف المحلي `output/electronic/Qararah_Digital_Catalog.html`؛ أما النشر فيستخدم ملفات `public` المجهزة ولا يحتاج ملفات المصدر المحلية.
+
 ## لوحة الإدارة
 
 تتطلب لوحة الإحصائيات كلمة مرور محفوظة على الخادم في المتغير `ADMIN_PASSWORD`. تحفظ الإعدادات المحلية في `.env.local`، وهذا الملف مستثنى من Git ولا ترفعه إلى المستودع. عند النشر، أضف `ADMIN_PASSWORD` و`ADMIN_SESSION_SECRET` إلى متغيرات بيئة الاستضافة كقيم سرية. تنتهي جلسة الدخول بعد 8 ساعات، ويمكن إنهاؤها بزر تسجيل الخروج.

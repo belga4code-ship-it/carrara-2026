@@ -51,6 +51,7 @@ function OpinionForm() {
         <Image src="/carrara-elephant-logo.webp" alt="شركة قرارة" width={80} height={80} priority className="mx-auto rounded-full" />
         <h1 className="text-2xl font-black text-amber-400">رأيك في شركة قرارة</h1>
         <p className="text-sm leading-7 text-slate-300">رأيك يساعدنا نحسّن منتجاتنا وخدمتنا. اختار الإجابات اللي تعبّر عن تجربتك بكل صراحة.</p>
+        <a href="/catalog" target="_blank" rel="noopener noreferrer" className="inline-block text-xs font-bold text-amber-300 underline underline-offset-4 hover:text-amber-200">تصفّح كتالوج قرارة ↗</a>
       </header>
       {preview && <p role="note" className="rounded-xl border border-amber-500 bg-amber-500/10 p-3 text-sm font-bold">وضع تجريبي: الإجابات لن تُحفظ ولن تدخل في الإحصائيات.</p>}
       {!campaign ? <p role="alert">رابط الاستبيان غير مكتمل. افتح الرابط الذي وصلك من الشركة.</p> : sent ? <div role="status" className="rounded-2xl border border-emerald-600 p-6 text-center space-y-2"><h2 className="font-bold text-xl text-emerald-400">{preview ? "اكتملت التجربة" : "شكرًا على رأيك"}</h2><p>{preview ? "الاستبيان يعمل، ولم نحفظ الإجابات في الإحصائيات." : "وصلنا تقييمك، ونقدّر وقتك وملاحظاتك."}</p></div> : <form onSubmit={submit} className="space-y-5">

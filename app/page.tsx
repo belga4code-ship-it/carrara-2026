@@ -239,6 +239,9 @@ function SurveyFormContent() {
           </span>
           <h1 className="text-2xl font-black mt-2 tracking-wide">شركة قرارة للرخام والجرانيت</h1>
           <p className="text-slate-300 text-xs mt-1 font-medium">استبيان تقييم الفروع{formData.branch ? ` | فرع ${formData.branch}` : ""}</p>
+          <a href="/catalog" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs font-bold text-yellow-300 underline underline-offset-4 hover:text-yellow-200">
+            تصفّح كتالوج قرارة ↗
+          </a>
 
           {/* شريط التقدم */}
           {step < 4 && (
