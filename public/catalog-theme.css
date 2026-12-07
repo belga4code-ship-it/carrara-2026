@@ -1,0 +1,47 @@
+/* Qararah charcoal and gold, matched to the supplied brand reference. */
+:root{--ink:#24231f;--ink2:#353128;--gold:#c4a343;--paper:#f6f1e5;--white:#fffdf6;--muted:#bab5a7;--line:#4b4535;color-scheme:dark}
+body{color:var(--paper);background:#24231f;background-image:radial-gradient(ellipse 650px 440px at 50% 0,rgba(197,169,81,.18),transparent 75%)}
+.header{background:rgba(30,29,25,.97);border-bottom-color:#655534}
+.brand b,.nav,.saved-btn{color:var(--paper)}
+.brand small,.eyebrow,.hero h1 span{color:var(--gold)}
+.saved-btn{border-color:#776137}.saved-btn span{background:var(--gold);color:var(--ink)}
+.hero{background:radial-gradient(ellipse 650px 400px at 50% 0,rgba(210,181,91,.25),transparent 80%);border-color:#5b4d30}
+.hero h1{color:var(--white)}.hero-desc{color:#d8d1c0}.hero-note{color:#c5bcaa}
+.btn,.btn.gold{background:linear-gradient(110deg,#c5a23a,#a58320);border-color:#c4a343;color:#171610;box-shadow:0 4px 14px #00000018}
+.btn:hover{background:#d5b659;color:#171610;border-color:#d5b659}
+.btn.outline{color:#dfc678;border-color:#8e7539;background:transparent;box-shadow:none}
+.btn.outline:hover{background:#c4a34316;border-color:#d3b460;color:#f0d58a}
+.stage-back{background:#302d25;border:1px solid #77603c}.stage-back:after{color:#92783d}
+.slab{box-shadow:0 25px 45px #00000050}.slab.main,.slab.dark{border-color:#c6aa62}
+.stage-label{background:var(--white);color:var(--ink);border-color:#b79435}.stage-label small{color:#756b55}
+.ticker{background:#191915;border-top:1px solid #5d4c2d;border-bottom:1px solid #5d4c2d}
+.ticker span,.ticker b{color:#e2cc8b}.ticker i{background:#b79435}
+.intro p,.section-heading p,.results-info,.material-note{color:#c0b9a8}
+.intro h2,.section-heading h2{color:var(--paper)}
+.collection-tools{border-color:#5b4d30}.filter{color:#d1c6ae}
+.filter.active,.showcase-filter.active{background:var(--gold);color:#1c1b15;border-color:var(--gold)}
+.filter:hover:not(.active){border-color:#9a7d3c}
+.search{background:#1c1c18;border-color:#71603c}.search input{color:var(--paper);color-scheme:dark}.search input::placeholder{color:#b1a78f}
+.product-text h3{color:var(--paper)}.product-text p{color:#bdb39f}.product-type{color:#dfc678;border-color:#87723e}
+.product-visual{background:#302e28}.product-num{color:#25221a;background:#fffdf6ed}
+.save{color:#7d6226;background:var(--white)}.save[aria-pressed=true]{background:#c4a343;color:#211c10}
+.brand-story{background:#1a1a16;border-top:1px solid #5a4b2e;border-bottom:1px solid #5a4b2e}
+.story-copy p{color:#c6bead}.story-points{color:#e2c977;border-color:#655432}
+.story-stamp{background:#d2b25c;color:#242016}
+.branch-card{background:var(--white);color:var(--ink);border-color:#b69848}
+.branch-card p{color:#756e5e}.branch-card-copy span{color:#8b6920}
+.showcase{border-color:#655432}.showcase-filter{color:#d6c697;border-color:#796237}
+.showcase-card{background:var(--white);color:var(--ink);border-color:#a88a3b}
+.showcase-card img{background:#e8e1d1}.showcase-caption small{color:#88651f}
+.visit{background:#f5eedf;color:#25231d;border-top:2px solid #b69537}.visit p{color:#726b5c}
+.footer{background:#171714;border-top:1px solid #5c4a2c}.footer-tag{color:#dfc678}
+.footer-bottom{color:#bcb29c;border-color:#5d4d2e}
+.mobile-nav{background:#1d1d19;color:#dfc678;border-color:#796438;box-shadow:0 -3px 25px #00000033}
+.toast{background:#24231f;color:#f6e3ab;border-color:#b79740}
+dialog{color-scheme:light;--muted:#746d5f;--line:#d7cbb0;background:var(--white);color:var(--ink);border:1px solid #bd9d45}
+dialog::backdrop{background:#11110dcc}.dialog-close{background:var(--white);color:#4d3c1b;border:1px solid #c6a550}
+.dialog-copy h2,.branch-detail h2,.dialog-header-title{color:#28251e}.dialog-copy .eyebrow{color:#927022}
+dialog .btn.outline{color:#7d5e1c;border-color:#b99a4b}dialog .btn.outline:hover{background:#f2e8cf;color:#513b11}
+.contact a{color:#836015}.contact-choice button{color:#302a1d;border-color:#cfc09d;background:#fbf7ed}
+.contact-choice button:hover{border-color:#9d7924}.showcase-full{background:#e8e1d1}
+@media print{body{background:white;color:#24231f}.hero,.intro h2,.section-heading h2,.product-text h3{color:#24231f}.hero-desc,.intro p,.section-heading p,.results-info,.material-note,.product-text p{color:#625c50}.hero h1{color:#24231f}}
