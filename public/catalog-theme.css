@@ -68,3 +68,24 @@ dialog .btn.outline{color:#7d5e1c;border-color:#b99a4b}dialog .btn.outline:hover
 }
 @media(max-width:360px){.premium-hero h1{font-size:27px}.premium-hero .hero-inner{gap:17px}.premium-hero .btn{font-size:11px}}
 @media(orientation:landscape) and (max-height:550px){.premium-hero .hero-inner{grid-template-columns:1fr 1fr;gap:25px;min-height:0;padding-block:20px}.premium-cover{order:0;max-width:230px}.premium-hero h1{font-size:30px}}
+
+/* Immersive opening: the approved artwork fills the entire first section. */
+.premium-hero{position:relative;isolation:isolate;background:#070707}
+.premium-hero .premium-cover{position:absolute;inset:0;width:100%;max-width:none;height:100%;border:0;border-radius:0;box-shadow:none;z-index:-2}
+.premium-hero .premium-cover img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.premium-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0000000d 20%,#00000080 58%,#000000d4 100%)}
+.premium-hero .hero-inner{display:flex;align-items:center;justify-content:flex-start;min-height:calc(100svh - 90px);padding-block:75px}
+.premium-hero .hero-copy{width:min(100%,530px);padding:32px 0;text-shadow:0 2px 16px #0009}
+.premium-hero .hero-actions,.premium-hero .hero-note{text-shadow:none}
+.premium-hero .btn.outline{background:#10100d9c;backdrop-filter:blur(5px)}
+@media(min-width:651px){.premium-hero .premium-cover img{object-fit:contain;object-position:left center}.premium-hero .premium-cover{background:#070707}}
+@media(max-width:650px){
+ .premium-hero .hero-inner{min-height:calc(100svh - 66px);align-items:flex-end;padding:0 0 82px;gap:0}
+ .premium-hero .premium-cover img{object-position:center top}
+ .premium-hero:after{background:linear-gradient(180deg,transparent 35%,#00000036 51%,#000000d9 77%,#000000f2 100%)}
+ .premium-hero .hero-copy{width:100%;padding:22px 0 0}
+ .premium-hero h1{font-size:30px}.premium-hero .eyebrow{color:#ecd18a}
+ .premium-hero .hero-desc{color:#fff4df;margin-block:10px 18px}
+ .premium-hero .hero-note{color:#dfd0ae;margin-top:16px}
+}
+@media(orientation:landscape) and (max-height:550px){.premium-hero .hero-inner{min-height:calc(100svh - 66px);padding-block:26px;align-items:center}.premium-hero .hero-copy{max-width:430px;padding:10px 0}.premium-hero .hero-note{display:none}}
