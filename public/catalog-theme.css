@@ -45,3 +45,26 @@ dialog .btn.outline{color:#7d5e1c;border-color:#b99a4b}dialog .btn.outline:hover
 .contact a{color:#836015}.contact-choice button{color:#302a1d;border-color:#cfc09d;background:#fbf7ed}
 .contact-choice button:hover{border-color:#9d7924}.showcase-full{background:#e8e1d1}
 @media print{body{background:white;color:#24231f}.hero,.intro h2,.section-heading h2,.product-text h3{color:#24231f}.hero-desc,.intro p,.section-heading p,.results-info,.material-note,.product-text p{color:#625c50}.hero h1{color:#24231f}}
+
+/* Full portrait artwork stays intact on every screen; no overlaid text. */
+.premium-hero{background:radial-gradient(ellipse at 20% 40%,#b9963414,transparent 65%),#151513}
+.premium-hero .hero-inner{grid-template-columns:1fr 1fr;min-height:690px;gap:70px;padding-block:30px}
+.premium-hero .hero-copy{padding:0}.premium-hero h1{font-size:clamp(36px,4vw,60px);line-height:1.55;letter-spacing:-1px}
+.premium-hero .hero-desc{font-size:14px;line-height:2;margin:20px 0 28px}
+.premium-cover{display:block;width:min(100%,440px);justify-self:center;border:1px solid #8e713a66;border-radius:12px;overflow:hidden;box-shadow:0 20px 55px #0005;background:#080808}
+.premium-cover img{display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:1000px){.premium-hero .hero-inner{gap:30px;min-height:590px}.premium-cover{max-width:365px}}
+@media(max-width:650px){
+ .header-inner{height:66px}
+ .premium-hero .hero-inner{grid-template-columns:minmax(0,1fr);gap:20px;min-height:0;padding-top:16px;padding-bottom:30px}
+ .premium-cover{order:-1;width:min(100%,340px);border-radius:10px;box-shadow:0 12px 35px #0004}
+ .premium-hero .hero-copy{text-align:center}
+ .premium-hero .eyebrow{font-size:9px;letter-spacing:1px;margin-bottom:8px}
+ .premium-hero h1{font-size:30px;letter-spacing:0;line-height:1.5}
+ .premium-hero .hero-desc{font-size:11px;line-height:1.9;margin:11px auto 18px;max-width:320px}
+ .premium-hero .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:360px;margin:auto}
+ .premium-hero .btn{min-height:48px;font-size:12px;padding:12px 10px}
+ .premium-hero .hero-note{justify-content:center;font-size:9px;margin-top:18px}
+}
+@media(max-width:360px){.premium-hero h1{font-size:27px}.premium-hero .hero-inner{gap:17px}.premium-hero .btn{font-size:11px}}
+@media(orientation:landscape) and (max-height:550px){.premium-hero .hero-inner{grid-template-columns:1fr 1fr;gap:25px;min-height:0;padding-block:20px}.premium-cover{order:0;max-width:230px}.premium-hero h1{font-size:30px}}
