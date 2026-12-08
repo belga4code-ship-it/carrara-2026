@@ -1,0 +1,165 @@
+/* Port Laurent inspired stone. Decorative surfaces only; product photographs remain untouched. */
+:root{
+ --qararah-marble-image:url('/catalog-assets/port-laurent-background.webp');
+ --qararah-marble-shade:.24;
+ --qararah-surface:#090909;
+ --qararah-gold:#c4a343;
+}
+body{
+ background-color:var(--qararah-surface);
+ background-image:linear-gradient(rgb(0 0 0 / var(--qararah-marble-shade)),rgb(0 0 0 / var(--qararah-marble-shade))),var(--qararah-marble-image);
+ background-size:auto,1536px auto;
+ background-position:center top;
+ background-repeat:repeat,repeat-y;
+ color:#f7f5ef;
+}
+.header{background:rgb(8 8 8 / .97);border-color:#655333}
+.premium-hero{
+ background-color:#090909;
+ background-image:linear-gradient(rgb(0 0 0 / .12),rgb(0 0 0 / .12)),var(--qararah-marble-image);
+ background-size:cover;
+ background-position:center;
+ border-bottom:1px solid #655333;
+}
+/* Retain the approved opening artwork and its position while revealing the stone around it. */
+.premium-hero .premium-cover{background:transparent;mix-blend-mode:lighten}
+.premium-hero:after{background:linear-gradient(90deg,rgb(0 0 0 / .06) 10%,rgb(0 0 0 / .18) 48%,rgb(0 0 0 / .78) 100%)}
+.premium-hero .hero-copy{text-shadow:none}
+.premium-hero .hero-desc{color:#f1ece2}
+.premium-hero .hero-note{color:#d4cbb9}
+.ticker,.brand-story{background:rgb(5 5 5 / .64);border-color:#5c4a2d}
+.footer{background:rgb(5 5 5 / .86);border-color:#5c4a2d}
+.intro p,.section-heading p,.results-info,.material-note,.filter-note{color:#d3cbbd}
+.intro h2,.section-heading h2{color:#f7f5ef}
+.collection-tools,.material-note,.showcase{border-color:#6e5934}
+.btn,.btn.gold{background:#c4a343;box-shadow:none;color:#17140c;border-color:#c4a343}
+.btn:hover{background:#d4b558;box-shadow:none;transform:none}
+.btn.outline{background:rgb(9 9 9 / .45);color:#ead18b;border-color:#9a7d3b;box-shadow:none}
+.btn.outline:hover{background:#302715;transform:none}
+.extra-filters select,.search{background:#10100f;border-color:#8c7544}
+.extra-filters select,.search input{color:#f7f5ef}
+.filter{color:#e4dac5}
+.filter.active,.showcase-filter.active{background:#c4a343;color:#17140c;border-color:#c4a343}
+/* White presentation surfaces keep the material colors independent of the dark background. */
+.product-card{background:#fff;border:1px solid #d8c9a7}
+.product-visual,.product-open{background:#fff}
+.product-open img{filter:none;mix-blend-mode:normal;opacity:1}
+.product-text{padding:16px}
+.product-text h3{color:#25231f}
+.product-text p{color:#655d50}
+.product-type{color:#715722;border-color:#c7af79}
+.product-num{background:rgb(255 255 255 / .96);color:#373023}
+.save{background:#fff;color:#795f24;box-shadow:none}
+.save[aria-pressed=true]{background:#c4a343;color:#17140c}
+.showcase-card,.branch-card{background:#fff;border-color:#d8c9a7;color:#25231f}
+.showcase-card img{background:#fff}
+.showcase-caption small,.branch-card-copy span{color:#76581b}
+.showcase-card:hover,.branch-card:hover{transform:none}
+.branch-card p{color:#625a4d}
+.mobile-nav{background:rgb(8 8 8 / .98);border-color:#806737;box-shadow:none}
+.visit{background:#fff;color:#25231f}
+.visit p{color:#625a4d}
+.visit .btn.outline{color:#795f24;background:transparent}
+@media(max-width:650px){
+ :root{--qararah-marble-image:url('/catalog-assets/port-laurent-background-mobile.webp')}
+ body{background-size:auto,900px auto}
+ .premium-hero{background-position:44% top}
+ .premium-hero:after{background:linear-gradient(180deg,rgb(0 0 0 / .05) 28%,rgb(0 0 0 / .32) 52%,rgb(0 0 0 / .88) 100%)}
+ .product-text{padding:12px 10px 14px}
+ .filter{padding-inline:9px!important}
+}
+@media print{
+ body,.premium-hero,.ticker,.brand-story,.footer{background-image:none}
+ body{background:#fff;color:#25231f}
+ .product-text h3{color:#25231f}
+ .product-text p{color:#655d50}
+ .premium-hero .premium-cover{mix-blend-mode:normal}
+}
+
+/* Review refinements: calm reading areas, restrained gold, and a compact mobile introduction. */
+:root{
+ --gold:var(--qararah-gold);
+ --qararah-gold-ink:#755b1d;
+ --qararah-gold-border:color-mix(in srgb,var(--qararah-gold) 54%,transparent);
+}
+body{
+ background-image:linear-gradient(90deg,rgb(0 0 0 / .08),rgb(0 0 0 / .64) 25%,rgb(0 0 0 / .64) 75%,rgb(0 0 0 / .08)),var(--qararah-marble-image);
+}
+.premium-hero{
+ background-image:linear-gradient(90deg,rgb(0 0 0 / .08),rgb(0 0 0 / .22) 45%,rgb(0 0 0 / .68)),var(--qararah-marble-image);
+}
+.premium-hero:after{background:linear-gradient(90deg,transparent 12%,rgb(0 0 0 / .12) 45%,rgb(0 0 0 / .3))}
+.premium-hero .hero-inner{display:grid;grid-template-columns:1fr .85fr;gap:50px;min-height:580px;padding-block:35px;align-items:center}
+.premium-hero .hero-copy{width:100%;padding:0;position:relative;z-index:1}
+.premium-hero .premium-cover{position:relative;inset:auto;z-index:0;order:1;width:100%;max-width:330px;height:auto;justify-self:center;opacity:1;box-shadow:none;border:0}
+.premium-hero .premium-cover img{display:block;width:100%;height:auto;max-height:470px;object-fit:contain;object-position:center}
+.premium-hero h1{font-size:clamp(36px,4.2vw,60px);line-height:1.5}
+.premium-hero .hero-desc{margin-block:17px 24px}
+.premium-hero .hero-actions .btn:first-child{background:var(--qararah-gold);color:#17140c;border-color:var(--qararah-gold);font-weight:bold}
+.eyebrow,.premium-hero h1 span,.brand small,.footer-tag,.ticker span,.ticker b,.story-points{color:var(--qararah-gold)}
+.header,.footer,.mobile-nav,.collection-tools,.material-note,.showcase,.ticker,.brand-story{border-color:var(--qararah-gold-border)}
+.btn,.btn.gold,.filter.active,.showcase-filter.active,.save[aria-pressed=true]{background:var(--qararah-gold);border-color:var(--qararah-gold)}
+.btn.outline,.showcase-filter,.search,.extra-filters select{border-color:var(--qararah-gold-border)}
+.btn.outline{color:var(--qararah-gold)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline-color:var(--qararah-gold)}
+.saved-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-color:var(--qararah-gold-border);padding:12px 15px}
+.saved-btn #savedCount{display:inline;place-items:normal;width:auto;height:auto;border-radius:0;background:transparent;color:var(--qararah-gold);font-weight:bold;font-variant-numeric:tabular-nums;margin:0}
+.saved-btn #savedUnit{display:inline;width:auto;height:auto;margin:0;background:transparent;color:inherit;border-radius:0;font-size:inherit}
+.product-card{display:flex;flex-direction:column;min-width:0;height:100%;background:#fff;border-color:#d8c9a7}
+.product-visual{flex:none;width:100%;aspect-ratio:4/3}
+.product-open img{object-fit:contain;background:#fff;filter:none;mix-blend-mode:normal}
+.product-text{flex:1;display:flex;flex-direction:column;gap:10px;padding:16px;min-height:126px}
+.product-text>div{width:100%;min-width:0}
+.product-text h3{font-size:14px;line-height:1.8;min-height:3.6em;font-weight:500;overflow-wrap:anywhere;color:#25231f}
+.product-text p{font-size:11px;line-height:1.6;letter-spacing:.6px;margin-top:7px;color:#625a4d}
+.product-type{align-self:flex-start;margin-top:auto;color:var(--qararah-gold-ink);border-color:var(--qararah-gold-border);font-size:10px;white-space:normal}
+.showcase-caption small,.branch-card-copy span,.save{color:var(--qararah-gold-ink)}
+dialog .btn.outline,.contact a,.visit .btn.outline{color:var(--qararah-gold-ink);border-color:var(--qararah-gold-border)}
+@media(max-width:1000px) and (min-width:651px){
+ .premium-hero .hero-inner{gap:25px;min-height:510px}
+ .premium-hero .premium-cover{max-width:285px}
+ .saved-btn{font-size:11px;padding-inline:10px}
+}
+@media(max-width:650px){
+ body{background-image:linear-gradient(90deg,rgb(0 0 0 / .04),rgb(0 0 0 / .54) 18%,rgb(0 0 0 / .54) 82%,rgb(0 0 0 / .04)),var(--qararah-marble-image)}
+ .premium-hero .hero-inner{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-height:0;padding-block:12px 24px;align-items:center}
+ .premium-hero .premium-cover{order:-1;max-width:210px;width:100%;height:190px;position:relative;inset:auto}
+ .premium-hero .premium-cover img{width:100%;height:190px;object-fit:contain;object-position:center}
+ .premium-hero .hero-copy{text-align:center;padding:0}
+ .premium-hero .eyebrow{font-size:9px;margin-bottom:7px}
+ .premium-hero h1{font-size:29px;line-height:1.45;letter-spacing:0}
+ .premium-hero .hero-desc{font-size:11px;line-height:1.85;margin:9px auto 15px;max-width:330px}
+ .premium-hero .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:380px;margin:auto}
+ .premium-hero .hero-actions .btn{min-height:46px;padding:11px 8px;font-size:12px}
+ .premium-hero .hero-note{justify-content:center;font-size:9px;margin-top:12px}
+ .premium-hero:after{background:linear-gradient(180deg,rgb(0 0 0 / .08),rgb(0 0 0 / .38) 48%,rgb(0 0 0 / .7))}
+ .ticker{padding-block:13px}
+ .intro{padding-block:25px 12px;gap:9px}
+ .intro h2,.section-heading h2{font-size:25px}
+ .intro p{font-size:11px;line-height:1.85}
+ .collection{padding-block:15px 35px}
+ .section-heading{gap:9px;margin-bottom:16px}
+ .collection-tools{gap:12px;padding-bottom:13px;margin-bottom:14px}
+ .extra-filters{margin-block:14px 9px;gap:8px}
+ .extra-filters .btn{min-height:40px;padding-block:9px}
+ .filter-note{margin-bottom:12px;line-height:1.8}
+ .product-grid{gap:15px 10px}
+ .product-visual{aspect-ratio:4/3}
+ .product-text{padding:12px 10px;min-height:126px;gap:8px}
+ .product-text h3{font-size:12px;line-height:1.75;min-height:3.5em}
+ .product-text p{font-size:10px;letter-spacing:.3px}
+ .product-type{font-size:9px;margin-top:auto}
+ .saved-btn{padding:9px 10px;gap:4px;font-size:10px;min-height:42px}
+ .saved-btn #savedCount{font-size:12px}
+ .mobile-nav #mobileSaved{gap:6px}
+ #mobileSavedLabel{white-space:nowrap;font-size:10px;font-variant-numeric:tabular-nums}
+ .showcase,.branches{padding-block:35px}
+ .brand-story{padding-block:35px 50px}
+}
+@media(max-width:360px){.saved-btn{font-size:9px;padding-inline:7px}.premium-hero h1{font-size:27px}.product-text{padding-inline:8px}}
+@media print{.premium-hero .hero-inner{min-height:0}.product-card{break-inside:avoid}.product-text{min-height:0}.product-text h3{min-height:0}}
+
+/* Branch pairs retain the requested right-to-left order at every screen size. */
+.branch-grid{grid-template-columns:repeat(2,minmax(0,1fr));direction:rtl}
+.branch-card img{aspect-ratio:1.9;object-fit:cover}
+@media(max-width:650px){.branch-card img{aspect-ratio:1.35}}

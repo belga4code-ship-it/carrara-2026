@@ -1,0 +1,51 @@
+/* User-supplied marble backgrounds. Dark is the default; explicit choices are remembered. */
+:root{color-scheme:dark;--qararah-marble-image:url('/catalog-assets/qararah-marble-night.webp')}
+.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.theme-toggle{display:inline-grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid var(--qararah-gold-border);background:#090909;color:var(--qararah-gold);font-size:23px;line-height:1;flex-shrink:0}
+.theme-toggle:hover{background:#302715}
+.theme-toggle:focus-visible{outline:2px solid var(--qararah-gold);outline-offset:4px}
+html[data-theme=light]{color-scheme:light;--qararah-marble-image:url('/catalog-assets/qararah-marble-day.webp');--qararah-surface:#f5f0e7;--qararah-gold:#80601c;--qararah-gold-ink:#72551d;--qararah-gold-border:#baa36e;--gold:#80601c;--paper:#f5f0e7;--muted:#625a4c;--line:#cfc1a6}
+html[data-theme=light] body{color:#28241f;background-color:#f5f0e7;background-image:linear-gradient(90deg,rgb(255 253 248 / .12),rgb(255 253 248 / .78) 23%,rgb(255 253 248 / .78) 77%,rgb(255 253 248 / .12)),var(--qararah-marble-image);background-size:auto,1280px auto}
+html[data-theme=light] .header{background:rgb(255 253 248 / .97)}
+html[data-theme=light] .brand b,html[data-theme=light] .nav,html[data-theme=light] .saved-btn{color:#28241f}
+html[data-theme=light] .theme-toggle{background:#fffdf8;color:#72551d}
+html[data-theme=light] .theme-toggle:hover{background:#eee4d0}
+html[data-theme=light] .premium-hero{background-color:#f5f0e7;background-image:linear-gradient(90deg,rgb(255 253 248 / .12),rgb(255 253 248 / .48) 45%,rgb(255 253 248 / .83)),var(--qararah-marble-image)}
+html[data-theme=light] .premium-hero:after{background:linear-gradient(90deg,transparent,rgb(255 253 248 / .12) 50%,rgb(255 253 248 / .30))}
+html[data-theme=light] .premium-hero .premium-cover{mix-blend-mode:normal;background:#090909;border:1px solid #baa36e;border-radius:3px}
+html[data-theme=light] .premium-hero h1,html[data-theme=light] .intro h2,html[data-theme=light] .section-heading h2{color:#28241f}
+html[data-theme=light] .premium-hero .hero-desc,html[data-theme=light] .premium-hero .hero-note,html[data-theme=light] .intro p,html[data-theme=light] .section-heading p,html[data-theme=light] .results-info,html[data-theme=light] .material-note,html[data-theme=light] .filter-note{color:#554d40}
+html[data-theme=light] .btn,html[data-theme=light] .btn.gold,html[data-theme=light] .premium-hero .hero-actions .btn:first-child,html[data-theme=light] .filter.active,html[data-theme=light] .showcase-filter.active{background:#80601c;border-color:#80601c;color:#fffdf8}
+html[data-theme=light] .btn:hover{background:#6b5018;color:#fffdf8}
+html[data-theme=light] .btn.outline{background:rgb(255 253 248 / .8);color:#72551d;border-color:#a88d52}
+html[data-theme=light] .btn.outline:hover{background:#eee4d0;color:#544015}
+html[data-theme=light] .extra-filters select,html[data-theme=light] .search{background:rgb(255 253 248 / .96);border-color:#b29c70;color:#28241f}
+html[data-theme=light] .search input{color:#28241f;color-scheme:light}
+html[data-theme=light] .search input::placeholder{color:#665e51}
+html[data-theme=light] .filter,html[data-theme=light] .showcase-filter{color:#55452a}
+html[data-theme=light] .ticker,html[data-theme=light] .brand-story{background:rgb(255 253 248 / .79);color:#28241f}
+html[data-theme=light] .story-copy h2{color:#28241f}
+html[data-theme=light] .story-copy p{color:#554d40}
+html[data-theme=light] .story-stamp{background:#80601c;color:#fffdf8}
+html[data-theme=light] .footer{background:rgb(250 246 237 / .93);color:#28241f}
+html[data-theme=light] .footer-bottom{color:#625743}
+html[data-theme=light] .mobile-nav{background:rgb(255 253 248 / .98);color:#72551d}
+html[data-theme=light] .mobile-nav button{color:#72551d}
+html[data-theme=light] .toast{background:#fffdf8;color:#544015;border-color:#a88d52}
+html[data-theme=light] #sharedBanner{background:#fff9e9;color:#3b311e;border-color:#a88d52}
+/* Product surfaces and photography remain identical in both modes. */
+html[data-theme=light] .product-card,html[data-theme=light] .product-visual,html[data-theme=light] .product-open,html[data-theme=light] .showcase-card,html[data-theme=light] .branch-card{background:#fff}
+@media(max-width:650px){
+ :root{--qararah-marble-image:url('/catalog-assets/qararah-marble-night-mobile.webp')}
+ html[data-theme=light]{--qararah-marble-image:url('/catalog-assets/qararah-marble-day-mobile.webp')}
+ body,html[data-theme=light] body{background-size:auto,800px auto}
+ .header-actions{gap:6px}
+ .theme-toggle{width:36px;height:40px;font-size:21px}
+ html[data-theme=light] .premium-hero:after{background:linear-gradient(180deg,rgb(255 253 248 / .05),rgb(255 253 248 / .25) 50%,rgb(255 253 248 / .7))}
+}
+@media(max-width:360px){.header-inner{gap:5px}.header-actions{gap:5px}.theme-toggle{width:32px;height:38px}.header .brand{gap:7px}.header .brand b{font-size:21px}.saved-btn{padding-inline:6px}}
+@media print{.theme-toggle{display:none!important}html[data-theme] body,html[data-theme] .premium-hero{background-image:none}}
+html[data-theme=light] .save[aria-pressed=true]{background:#80601c;color:#fffdf8}
+/* Keep theme changes immediate and text contrast stable. */
+.theme-toggle,.btn,.filter,.showcase-filter{transition:none}
+html[data-theme=light] .premium-hero .eyebrow{color:#80601c}

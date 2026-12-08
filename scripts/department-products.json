@@ -1,0 +1,530 @@
+{
+  "products": [
+    {
+      "id": "flooring-daino-campedelli",
+      "category": "flooring",
+      "department": "flooring",
+      "code": "QR-190",
+      "name": "داينو كامبيديلي",
+      "english": "Daino Campedelli",
+      "image": "/catalog-assets/departments/flooring/daino-campedelli.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "إيطاليا",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "beige",
+      "uses": [
+        "flooring"
+      ]
+    },
+    {
+      "id": "flooring-daino-extra",
+      "category": "flooring",
+      "department": "flooring",
+      "code": "QR-191",
+      "name": "داينو إكسترا",
+      "english": "Daino Extra",
+      "image": "/catalog-assets/departments/flooring/daino-extra.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "إيطاليا",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "beige",
+      "uses": [
+        "flooring"
+      ]
+    },
+    {
+      "id": "flooring-daino-turkish",
+      "category": "flooring",
+      "department": "flooring",
+      "code": "QR-192",
+      "name": "داينو تركي",
+      "english": "Daino Turkish",
+      "image": "/catalog-assets/departments/flooring/daino-turkish.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "تركيا",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "beige",
+      "uses": [
+        "flooring"
+      ]
+    },
+    {
+      "id": "flooring-botticino-classico",
+      "category": "flooring",
+      "department": "flooring",
+      "code": "QR-193",
+      "name": "بوتيتشينو كلاسيكو",
+      "english": "Botticino Classico",
+      "image": "/catalog-assets/departments/flooring/botticino-classico.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "إيطاليا",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "beige",
+      "uses": [
+        "flooring"
+      ]
+    },
+    {
+      "id": "flooring-botticino-fiorito",
+      "category": "flooring",
+      "department": "flooring",
+      "code": "QR-194",
+      "name": "بوتيتشينو فيوريتو",
+      "english": "Botticino Fiorito",
+      "image": "/catalog-assets/departments/flooring/botticino-fiorito.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "إيطاليا",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "beige",
+      "uses": [
+        "flooring"
+      ]
+    },
+    {
+      "id": "flooring-crema-marfil",
+      "category": "flooring",
+      "department": "flooring",
+      "code": "QR-195",
+      "name": "كريما مارفل",
+      "english": "Crema Marfil",
+      "image": "/catalog-assets/departments/flooring/crema-marfil.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "إسبانيا",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "beige",
+      "uses": [
+        "flooring"
+      ]
+    },
+    {
+      "id": "flooring-perlato-sicilia",
+      "category": "flooring",
+      "department": "flooring",
+      "code": "QR-196",
+      "name": "برلاتو سيسيليا",
+      "english": "Perlato Sicilia",
+      "image": "/catalog-assets/departments/flooring/perlato-sicilia.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "إيطاليا",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "beige",
+      "uses": [
+        "flooring"
+      ]
+    },
+    {
+      "id": "flooring-bianco-carrara",
+      "category": "flooring",
+      "department": "flooring",
+      "code": "QR-197",
+      "name": "بيانكو كرارة",
+      "english": "Bianco Carrara",
+      "image": "/catalog-assets/departments/flooring/bianco-carrara.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "إيطاليا",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "white",
+      "uses": [
+        "flooring"
+      ]
+    },
+    {
+      "id": "flooring-galala",
+      "category": "flooring",
+      "department": "flooring",
+      "code": "QR-198",
+      "name": "جلالة",
+      "english": "Galala",
+      "image": "/catalog-assets/departments/flooring/galala.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "مصر",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "beige",
+      "uses": [
+        "flooring"
+      ]
+    },
+    {
+      "id": "flooring-sunny-light",
+      "category": "flooring",
+      "department": "flooring",
+      "code": "QR-199",
+      "name": "صني لايت",
+      "english": "Sunny Light",
+      "image": "/catalog-assets/departments/flooring/sunny-light.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "مصر",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "beige",
+      "uses": [
+        "flooring"
+      ]
+    },
+    {
+      "id": "flooring-triesta",
+      "category": "flooring",
+      "department": "flooring",
+      "code": "QR-200",
+      "name": "تريستا",
+      "english": "Triesta",
+      "image": "/catalog-assets/departments/flooring/triesta.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "مصر",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "gray",
+      "uses": [
+        "flooring"
+      ]
+    },
+    {
+      "id": "flooring-silvia",
+      "category": "flooring",
+      "department": "flooring",
+      "code": "QR-201",
+      "name": "سيلفيا",
+      "english": "Silvia",
+      "image": "/catalog-assets/departments/flooring/silvia.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "مصر",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "beige",
+      "uses": [
+        "flooring"
+      ]
+    },
+    {
+      "id": "flooring-bursa-beige",
+      "category": "flooring",
+      "department": "flooring",
+      "code": "QR-202",
+      "name": "بورسا بيج",
+      "english": "Bursa Beige",
+      "image": "/catalog-assets/departments/flooring/bursa-beige.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "تركيا",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "beige",
+      "uses": [
+        "flooring"
+      ]
+    },
+    {
+      "id": "flooring-burdur-beige",
+      "category": "flooring",
+      "department": "flooring",
+      "code": "QR-203",
+      "name": "بوردور بيج",
+      "english": "Burdur Beige",
+      "image": "/catalog-assets/departments/flooring/burdur-beige.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "تركيا",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "beige",
+      "uses": [
+        "flooring"
+      ]
+    },
+    {
+      "id": "flooring-mugla-white",
+      "category": "flooring",
+      "department": "flooring",
+      "code": "QR-204",
+      "name": "موغلا وايت",
+      "english": "Mugla White",
+      "image": "/catalog-assets/departments/flooring/mugla-white.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "تركيا",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "white",
+      "uses": [
+        "flooring"
+      ]
+    },
+    {
+      "id": "stairs-carrara",
+      "category": "stairs",
+      "department": "stairs",
+      "code": "QR-205",
+      "name": "كرارة",
+      "english": "Carrara",
+      "image": "/catalog-assets/departments/stairs/carrara.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "إيطاليا",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "white",
+      "uses": [
+        "stairs"
+      ]
+    },
+    {
+      "id": "stairs-crema-marfil",
+      "category": "stairs",
+      "department": "stairs",
+      "code": "QR-206",
+      "name": "كريما مارفل",
+      "english": "Crema Marfil",
+      "image": "/catalog-assets/departments/stairs/crema-marfil.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "إسبانيا",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "beige",
+      "uses": [
+        "stairs"
+      ]
+    },
+    {
+      "id": "stairs-galala",
+      "category": "stairs",
+      "department": "stairs",
+      "code": "QR-207",
+      "name": "جلالة",
+      "english": "Galala",
+      "image": "/catalog-assets/departments/stairs/galala.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "مصر",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "beige",
+      "uses": [
+        "stairs"
+      ]
+    },
+    {
+      "id": "stairs-sunny",
+      "category": "stairs",
+      "department": "stairs",
+      "code": "QR-208",
+      "name": "صني",
+      "english": "Sunny",
+      "image": "/catalog-assets/departments/stairs/sunny.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "مصر",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "beige",
+      "uses": [
+        "stairs"
+      ]
+    },
+    {
+      "id": "stairs-daino",
+      "category": "stairs",
+      "department": "stairs",
+      "code": "QR-209",
+      "name": "داينو",
+      "english": "Daino",
+      "image": "/catalog-assets/departments/stairs/daino.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "إيطاليا",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "beige",
+      "uses": [
+        "stairs"
+      ]
+    },
+    {
+      "id": "stairs-botticino",
+      "category": "stairs",
+      "department": "stairs",
+      "code": "QR-210",
+      "name": "بوتيتشينو",
+      "english": "Botticino",
+      "image": "/catalog-assets/departments/stairs/botticino.webp",
+      "illustrative": true,
+      "material": "marble",
+      "classificationStatus": "provisional",
+      "originReference": "إيطاليا",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "beige",
+      "uses": [
+        "stairs"
+      ]
+    },
+    {
+      "id": "stairs-halayeb",
+      "category": "stairs",
+      "department": "stairs",
+      "code": "QR-211",
+      "name": "حلايب",
+      "english": "Halayeb",
+      "image": "/catalog-assets/departments/stairs/halayeb.webp",
+      "illustrative": true,
+      "material": "granite",
+      "classificationStatus": "provisional",
+      "originReference": "مصر",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "gray",
+      "uses": [
+        "stairs"
+      ]
+    },
+    {
+      "id": "stairs-gandola",
+      "category": "stairs",
+      "department": "stairs",
+      "code": "QR-212",
+      "name": "جندولا",
+      "english": "Gandola",
+      "image": "/catalog-assets/departments/stairs/gandola.webp",
+      "illustrative": true,
+      "material": "granite",
+      "classificationStatus": "provisional",
+      "originReference": "مصر",
+      "originStatus": "reference-name-only",
+      "size": null,
+      "finish": null,
+      "color": "beige",
+      "uses": [
+        "stairs"
+      ]
+    },
+    {
+      "id": "stairs-grey-granite",
+      "category": "stairs",
+      "department": "stairs",
+      "code": "QR-213",
+      "name": "جرانيت رمادي",
+      "english": "Grey Granite",
+      "image": "/catalog-assets/departments/stairs/grey-granite.webp",
+      "illustrative": true,
+      "material": "granite",
+      "classificationStatus": "provisional",
+      "originReference": null,
+      "originStatus": "unspecified",
+      "size": null,
+      "finish": null,
+      "color": "gray",
+      "uses": [
+        "stairs"
+      ]
+    },
+    {
+      "id": "stairs-absolute-black",
+      "category": "stairs",
+      "department": "stairs",
+      "code": "QR-214",
+      "name": "أسود مطلق",
+      "english": "Absolute Black",
+      "image": "/catalog-assets/departments/stairs/absolute-black.webp",
+      "illustrative": true,
+      "material": "granite",
+      "classificationStatus": "provisional",
+      "originReference": null,
+      "originStatus": "unspecified",
+      "size": null,
+      "finish": null,
+      "color": "black",
+      "uses": [
+        "stairs"
+      ]
+    }
+  ],
+  "stairFinishes": [
+    {
+      "id": "anti-slip",
+      "name": "خطوط سطحية",
+      "image": "/catalog-assets/departments/stair-finishes/anti-slip.webp",
+      "illustrative": true
+    },
+    {
+      "id": "double-bullnose",
+      "name": "حافة دائرية مزدوجة",
+      "image": "/catalog-assets/departments/stair-finishes/double-bullnose.webp",
+      "illustrative": true
+    },
+    {
+      "id": "bullnose",
+      "name": "حافة نصف دائرية",
+      "image": "/catalog-assets/departments/stair-finishes/bullnose.webp",
+      "illustrative": true
+    },
+    {
+      "id": "straight",
+      "name": "حافة مستقيمة",
+      "image": "/catalog-assets/departments/stair-finishes/straight.webp",
+      "illustrative": true
+    }
+  ]
+}

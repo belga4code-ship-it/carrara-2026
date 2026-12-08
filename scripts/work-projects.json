@@ -1,0 +1,177 @@
+{
+  "projects": [
+    {
+      "id": "tripoli-street-building",
+      "name": "مشروع مبنى — شارع طرابلس",
+      "location": "شارع طرابلس",
+      "cover": "/catalog-assets/works/tripoli-street/overview.webp",
+      "imageNote": "صور تنفيذ فعلي لقرارة، محسّنة بصريًا.",
+      "items": [
+        {
+          "id": "tripoli-corridor",
+          "name": "أرضيات الممر",
+          "category": "flooring",
+          "images": [
+            "/catalog-assets/works/tripoli-street/corridor-branded.webp"
+          ],
+          "materials": [
+            "داينو رويال",
+            "إمبرادور غامق"
+          ]
+        },
+        {
+          "id": "tripoli-hall",
+          "name": "أرضيات القاعة",
+          "category": "flooring",
+          "images": [
+            "/catalog-assets/works/tripoli-street/hall.webp"
+          ],
+          "materials": [
+            "داينو رويال",
+            "إمبرادور غامق"
+          ]
+        },
+        {
+          "id": "tripoli-stairs",
+          "name": "الدروج والبسطة",
+          "category": "stairs",
+          "images": [
+            "/catalog-assets/works/tripoli-street/stairs.webp",
+            "/catalog-assets/works/tripoli-street/landing.webp"
+          ],
+          "materials": [
+            "جرانيت رمادي"
+          ]
+        },
+        {
+          "id": "tripoli-elevators",
+          "name": "كسوة المصعد",
+          "category": "cladding",
+          "images": [
+            "/catalog-assets/works/tripoli-street/elevators.webp"
+          ],
+          "materials": [
+            "داينو رويال",
+            "إمبرادور غامق"
+          ]
+        },
+        {
+          "id": "tripoli-onyx",
+          "name": "الأونيكس المضيء ومساحة المكتب",
+          "category": "onyx",
+          "images": [
+            "/catalog-assets/works/tripoli-street/onyx-1.webp",
+            "/catalog-assets/works/tripoli-street/onyx-2.webp",
+            "/catalog-assets/works/tripoli-street/onyx-3.webp",
+            "/catalog-assets/works/tripoli-street/office.webp"
+          ],
+          "materials": [
+            "أونيكس عسلي"
+          ]
+        },
+        {
+          "id": "tripoli-kitchen",
+          "name": "كسوة المطبخ وسطح العمل",
+          "category": "kitchens",
+          "images": [
+            "/catalog-assets/works/tripoli-street/kitchen.webp"
+          ],
+          "materials": [
+            "رخام أبيض",
+            "خامة بتصميم كالاكاتا جولد"
+          ]
+        },
+        {
+          "id": "tripoli-bathroom",
+          "name": "كسوة الحمام",
+          "category": "bathrooms",
+          "images": [
+            "/catalog-assets/works/tripoli-street/bathroom.webp"
+          ],
+          "materials": [
+            "خامة داكنة بعروق ذهبية"
+          ]
+        },
+        {
+          "id": "tripoli-vanity",
+          "name": "المغسلة",
+          "category": "bathrooms",
+          "images": [
+            "/catalog-assets/works/tripoli-street/vanity-clean.webp"
+          ],
+          "materials": [
+            "رخام أبيض"
+          ]
+        },
+        {
+          "id": "tripoli-window",
+          "name": "جلسة النافذة",
+          "category": "details",
+          "images": [
+            "/catalog-assets/works/tripoli-street/window-sill.webp"
+          ],
+          "materials": [
+            "جرانيت رمادي"
+          ]
+        }
+      ],
+      "buildingType": "مبنى إداري وتجاري",
+      "materialApplications": [
+        {
+          "name": "داينو رويال",
+          "english": "Daino Reale",
+          "description": "رخام بيج فاتح لأرضيات المكاتب والممرات وتكسية المصاعد.",
+          "workId": "tripoli-corridor"
+        },
+        {
+          "name": "إمبرادور غامق",
+          "english": "Dark Emperador",
+          "description": "خامة بنية غامقة بعروق فاتحة، مستخدمة في حزام الأرضيات وتفاصيل كسوة المصاعد.",
+          "workId": "tripoli-elevators"
+        },
+        {
+          "name": "جرانيت رمادي",
+          "english": "Grey Granite",
+          "description": "مستخدم في الدروج والبسطات وتكسية الجدران وعتبات النوافذ.",
+          "workId": "tripoli-stairs"
+        },
+        {
+          "name": "أونيكس عسلي",
+          "english": "Honey Onyx",
+          "description": "خامة عسلية ذهبية مستخدمة في تكسية الأعمدة والديكورات المضيئة.",
+          "workId": "tripoli-onyx"
+        },
+        {
+          "name": "رخام أبيض",
+          "english": "White Marble",
+          "description": "مستخدم في المغسلة وسطح العمل بالمطبخ.",
+          "workId": "tripoli-vanity"
+        },
+        {
+          "name": "خامة داكنة بعروق ذهبية",
+          "english": "Dark Stone with Gold Veins",
+          "description": "كسوة جدار الحمام بخامة داكنة ذات عروق ذهبية.",
+          "workId": "tripoli-bathroom"
+        },
+        {
+          "name": "خامة بتصميم كالاكاتا جولد",
+          "english": "Calacatta Gold Effect",
+          "description": "تصميم بعروق ذهبية مستخدم في أرضيات المطبخ وكسوة حوائطه.",
+          "workId": "tripoli-kitchen"
+        }
+      ],
+      "descriptionApproval": {
+        "status": "user-approved",
+        "date": "2026-12-08"
+      }
+    }
+  ],
+  "plannedProjects": [
+    {
+      "id": "misrata-airport",
+      "name": "أعمال قرارة في مطار مصراتة",
+      "status": "awaiting-photos",
+      "public": false
+    }
+  ]
+}
