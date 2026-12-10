@@ -8,7 +8,7 @@ document.addEventListener('click',event=>{
  if(button.hasAttribute('data-showroom-more')){
   const section=button.closest('.branch-showroom');section.querySelectorAll('.showroom-photo[hidden]').forEach(p=>p.hidden=false);button.hidden=true;
  }else if(button.dataset.showroomImage){
-  const branch=DATA.branches.find(b=>b.id===Number(button.dataset.showroomBranch));const photo=branch?.showroom?.photos.find(p=>p.id===button.dataset.showroomImage);if(photo)zoomImage(photo.image,photo.name+' · صالة عين زارا');
+  const branch=DATA.branches.find(b=>b.id===Number(button.dataset.showroomBranch));const photo=branch?.showroom?.photos.find(p=>p.id===button.dataset.showroomImage);if(photo)zoomImage(photo.image,photo.name+' · '+branch.showroom.title);
  }else if(button.hasAttribute('data-showroom-scroll')){
   document.getElementById('branchShowroom')?.scrollIntoView({behavior:'smooth',block:'start'});
  }
