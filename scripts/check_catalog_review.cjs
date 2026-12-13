@@ -1,0 +1,12 @@
+const fs=require('node:fs'),ts=require('typescript'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('lib/catalog-review.ts','utf8'),moduleValue={exports:{}};
+vm.runInNewContext(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports:moduleValue.exports,Map,Set});
+const {productIssues,catalogChanges}=moduleValue.exports,seed=JSON.parse(fs.readFileSync('data/catalog-seed.json','utf8')),original=JSON.stringify(seed);
+assert.equal(productIssues(seed.products).length,0);
+assert.equal(catalogChanges(seed,structuredClone(seed)).groups.length,0);
+const archiveOnly=structuredClone(seed);archiveOnly.products[0].archivedImages=['/catalog-assets/old.webp'];assert.equal(catalogChanges(seed,archiveOnly).groups.length,0);
+const draft=structuredClone(seed);draft.products[0].status='hidden';draft.products[1].name='اسم تجريبي';draft.products[2].image='/catalog-assets/new.webp';draft.products[2].images=['/catalog-assets/new.webp'];draft.branches[0].contacts[0].phone='0911111111';draft.branches[0].contacts[1].phone='0922222222';
+const groups=catalogChanges(seed,draft).groups;for(const [key,count]of [['hidden',1],['names',1],['images',1],['phones',2]])assert.equal(groups.find(x=>x.key===key).count,count);
+const malformed=structuredClone(seed.products);malformed[0].name=' ';malformed[0].image='';malformed[0].images=[];malformed[1].code=malformed[0].code;const issues=productIssues(malformed);assert.equal(issues.length,2);assert.ok(issues[0].messages.some(x=>x.includes('اسم')));assert.ok(issues[0].messages.some(x=>x.includes('الصورة')));assert.ok(issues[1].messages.some(x=>x.includes('مكرر')));
+assert.equal(productIssues(seed.products,new Set([seed.products[0].id])).length,1);assert.equal(JSON.stringify(seed),original);
+console.log('PASS: no false changes, archived references ignored, visibility/name/image/phone counts, incomplete names/images, duplicate codes, failed previews, unchanged source');

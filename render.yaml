@@ -18,6 +18,10 @@ services:
         sync: false
       - key: SUPABASE_SECRET_KEY
         sync: false
+      - key: CATALOG_HR_SUPABASE_URL
+        sync: false
+      - key: CATALOG_HR_SUPABASE_KEY
+        sync: false
       - key: ADMIN_PASSWORD
         sync: false
       - key: ADMIN_SESSION_SECRET
