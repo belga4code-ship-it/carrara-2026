@@ -11,3 +11,5 @@ body[data-theme=black] header span,body[data-theme=black] footer,body[data-theme
 .branch-info{padding:7mm 8mm}.branch-info h1{font-size:27px;margin:0 0 3mm;font-weight:normal}.branch-address{font-size:15px;margin:0 0 6mm;line-height:1.7}
 .branch-contacts{display:grid;gap:4mm}.branch-contact{display:flex;justify-content:space-between;align-items:center;gap:5mm}.branch-contact>span{font-size:13px;line-height:1.7}.branch-contact>a{display:flex;align-items:center;gap:5mm;flex-shrink:0}.branch-contact b{font:700 19px Arial,sans-serif;letter-spacing:1px}.branch-contact small{border:1px solid #9bb89d;padding:1mm 2mm;color:#35733e;font-size:11px}
 .branch-links{display:flex;gap:8mm;flex-wrap:wrap;margin-top:6mm;font-size:12px;color:#8b6426}.branch-closing .qr{margin-top:5mm;font-size:10px;gap:1mm}.branch-closing .qr img{width:27mm;height:27mm}.branch-info a{overflow-wrap:anywhere}
+
+.export-toolbar .export-filename{font-size:11px;color:#dac58b;overflow-wrap:anywhere;max-width:650px}
