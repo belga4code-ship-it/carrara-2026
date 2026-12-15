@@ -1,4 +1,4 @@
-import { MALEK_CUSTOMER_SOURCE, VIP_CUSTOMER_SOURCE } from "./response-source";
+import { AHMED_CUSTOMER_SOURCE, KHALIFA_CUSTOMER_SOURCE, MALEK_CUSTOMER_SOURCE, VIP_CUSTOMER_SOURCE } from "./response-source";
 
 export const OPINION_RECORD_MARKER = "نوع السجل: استبيان رأي العملاء";
 export const OPINION_RATINGS = ["راضٍ جدًا", "راضٍ", "محايد", "غير راضٍ", "غير راضٍ تمامًا"] as const;
@@ -19,8 +19,10 @@ export function hasNegativeOpinion(experience: string, answers: Record<OpinionRa
   return opinionQuestions(experience).some(({ key }) => answers[key] === "غير راضٍ" || answers[key] === "غير راضٍ تمامًا");
 }
 export const OPINION_CAMPAIGNS = [
-  { id: "shobah", source: VIP_CUSTOMER_SOURCE, employee: "محمد الشبه" },
-  { id: "malek", source: MALEK_CUSTOMER_SOURCE, employee: "مالك قمر" },
+  { id: "shobah", source: VIP_CUSTOMER_SOURCE, branch: "السبعة", employee: "محمد الشبه" },
+  { id: "malek", source: MALEK_CUSTOMER_SOURCE, branch: "السبعة", employee: "مالك قمر" },
+  { id: "ahmed", source: AHMED_CUSTOMER_SOURCE, branch: "السبعة VIP", employee: "أحمد أبو زقية" },
+  { id: "khalifa", source: KHALIFA_CUSTOMER_SOURCE, branch: "السبعة VIP", employee: "خليفة عمار" },
 ] as const;
 export function getOpinionCampaign(value: string) {
   return OPINION_CAMPAIGNS.find((campaign) => campaign.id === value);

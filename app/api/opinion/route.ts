@@ -43,7 +43,7 @@ export async function POST(request: Request) {
   ].filter(Boolean).join("\n");
   try {
     const { error } = await createClient(url, key).from("survey_responses").insert({
-      full_name: text("name") || "عميل قرارة", phone, branch: "السبعة", has_problem: false,
+      full_name: text("name") || "عميل قرارة", phone, branch: campaign.branch, has_problem: false,
       notes, previous_dealing: experience,
       quality_rating: experience === "شراء" && text("quality") !== "لم أجرب" ? text("quality") : null,
       sales_contact: questions.some(({ key }) => key === "service") && text("service") !== "لم أجرب" ? text("service") : null,

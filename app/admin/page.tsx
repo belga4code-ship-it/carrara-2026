@@ -311,7 +311,7 @@ export default function AdminDashboard() {
     if (!cleanPhone || contactStopped(item)) return undefined;
     const message = encodeURIComponent(
       isCustomerRecord(item)
-        ? `السلام عليكم، معاكم فريق شركة قرارة من فرع السبعة، بالتنسيق مع الأستاذ ${getCustomerEmployee(item)}. حابين نطمنوا عليكم ونعرفوا لو عندكم مشروع حالي أو احتياج للرخام والجرانيت نقدروا نساعدوكم فيه. هل يناسبكم التواصل هنا؟`
+        ? `السلام عليكم، معاكم فريق شركة قرارة من فرع ${item.branch || "السبعة"}، بالتنسيق مع الأستاذ ${getCustomerEmployee(item)}. حابين نطمنوا عليكم ونعرفوا لو عندكم مشروع حالي أو احتياج للرخام والجرانيت نقدروا نساعدوكم فيه. هل يناسبكم التواصل هنا؟`
         : `أهلاً بك أ. ${item.full_name}، نحن فريق خدمة العملاء بشركة قرارة للرخام والجرانيت. يسعدنا التواصل معكم ومتابعة احتياجاتكم${item.invoice_no ? ` بخصوص الفاتورة: ${item.invoice_no}` : ""}.`
     );
     return `https://wa.me/${cleanPhone}?text=${message}`;
@@ -320,7 +320,7 @@ export default function AdminDashboard() {
     const path = getOpinionPath(getResponseSource(item));
     if (!isCustomerRecord(item) || !path || !getWhatsAppLink(item)) return undefined;
     const origin = typeof window === "undefined" ? "https://carrara-feedback2026.netlify.app" : window.location.origin;
-    const message = `السلام عليكم، معاكم فريق شركة قرارة، فرع السبعة، بالتنسيق مع الأستاذ ${getCustomerEmployee(item)}. يهمنا نسمعوا رأيكم في تعاملنا ومنتجاتنا وخدمتنا. نتمنوا تشاركونا تقييمكم في الاستبيان المختصر:\n${origin}${path}\nملاحظاتكم تساعدنا نتحسن. شكرًا لوقتكم، وإذا ما ترغبوش في التواصل بلغونا ونوقفوه.`;
+    const message = `السلام عليكم، معاكم فريق شركة قرارة، فرع ${item.branch || "السبعة"}، بالتنسيق مع الأستاذ ${getCustomerEmployee(item)}. يهمنا نسمعوا رأيكم في تعاملنا ومنتجاتنا وخدمتنا. نتمنوا تشاركونا تقييمكم في الاستبيان المختصر:\n${origin}${path}\nملاحظاتكم تساعدنا نتحسن. شكرًا لوقتكم، وإذا ما ترغبوش في التواصل بلغونا ونوقفوه.`;
     return `https://wa.me/${whatsappPhone(item.phone)}?text=${encodeURIComponent(message)}`;
   };
 
@@ -704,7 +704,7 @@ export default function AdminDashboard() {
                         </td>
                         <td className="p-4">
                           <div className="font-bold text-white">{item.full_name}</div>
-                          <div dir="ltr" className="text-xs text-slate-400 font-mono mt-0.5">{displayPhone(item.phone)}</div>
+                          <div dir="ltr" className="text-sm text-slate-200 font-mono font-semibold mt-1 select-all">{displayPhone(item.phone)}</div>
                           {item.visitor_role && <div className="text-xs text-amber-500/80 mt-0.5">{item.visitor_role}</div>}
                         </td>
                         <td className="p-4">
