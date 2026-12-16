@@ -1,7 +1,8 @@
 /* Rotate portrait product media for display without changing stored sources. */
 (() => {
  const products = typeof DATA === 'undefined' ? [] : DATA.products;
- const sources = new Set(products.flatMap(p => [p.image, ...(p.images || [])]).filter(Boolean).map(src => new URL(src, location.href).href));
+ const naturalPhotos = new Set(products.filter(p => p.source === 'مبيعات الفرع الرئيسي').map(p => p.image));
+ const sources = new Set(products.flatMap(p => [p.image, ...(p.images || [])]).filter(src => src && !naturalPhotos.has(src)).map(src => new URL(src, location.href).href));
  const rotated = new Map();
  const original = img => {
   try {return new URL(img.getAttribute('src') || '', location.href).href;} catch {return '';}

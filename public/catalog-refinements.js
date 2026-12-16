@@ -17,7 +17,7 @@ openProduct=function(id){
  const copy=document.querySelector('.dialog-copy');if(!copy)return;
  if(!copy.querySelector('.department-specs')){
   const specs=document.createElement('dl');specs.className='department-specs material-specs';
-  specs.innerHTML=[['نوع الخامة',TYPES[p.material||p.category]||'يُؤكد مع الفرع'],['المنشأ',p.originStatus==='reference-name-only'?'يُؤكد مع الفرع':p.originReference||'يُؤكد مع الفرع'],['المقاس',p.size||'يُؤكد حسب الطلب'],['التشطيب',p.finish||'يُؤكد مع الفرع']].map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+  specs.innerHTML=[['نوع الخامة',TYPES[p.material||p.category]||'يُؤكد مع الفرع'],['المنشأ',p.originStatus==='reference-name-only'?'يُؤكد مع الفرع':p.originReference||'يُؤكد مع الفرع'],['المقاس',p.size||'يُؤكد حسب الطلب'],['التشطيب',p.finish||'يُؤكد مع الفرع'],...(p.productForm?[['شكل المنتج',p.productForm]]:[])].map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
   copy.querySelector('.product-code').after(specs);
  }
  const related=relatedMaterial(p);if(related.length){const section=document.createElement('section');section.className='material-related';section.innerHTML=`<h3>${p.department?'شوف الخامة في المجموعة':'شوف استعمال الخامة'}</h3><p>عناصر مرتبطة بالاسم التجاري؛ طابق العينة والمواصفات مع الفرع.</p><div>${related.map(q=>`<button data-product="${esc(q.id)}"><img src="${esc(q.image)}" alt="${esc(q.name)}" loading="lazy"><span>${esc(q.name)}<small>${esc(q.code)} · ${q.department==='stairs'?'دروج':TYPES[q.category]}</small></span></button>`).join('')}</div>`;document.querySelector('#modalBody').append(section)}
